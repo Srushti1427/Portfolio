@@ -1,0 +1,4723 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Shivanwar | Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0a0f;
+      --bg-rgb: 10, 10, 15;
+      --card: #111118;
+      --card-hover: #16161f;
+      --border: #1e1e2a;
+      --accent: #6c63ff;
+      --accent-rgb: 108, 99, 255;
+      --accent2: #00d4aa;
+      --accent2-rgb: 0, 212, 170;
+      --text: #e0e0e8;
+      --text-strong: #ffffff;
+      --muted: #6b6b80;
+      --glow: rgba(108, 99, 255, 0.15);
+      --particle-opacity: 1;
+      --grid-opacity: 0.03;
+      --nav-bg: rgba(10, 10, 15, 0.8);
+      --code-deco-opacity: 0.12;
+      --photo-border-opacity: 0.5;
+      --tag-bg: rgba(10, 10, 15, 0.85);
+      --shadow-color: rgba(0, 0, 0, 0.3);
+      --canvas-3d-bg: #0a0a0f;
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f5fa;
+      --bg-rgb: 245, 245, 250;
+      --card: #ffffff;
+      --card-hover: #f0f0f8;
+      --border: #e0e0e8;
+      --accent: #5b52e0;
+      --accent-rgb: 91, 82, 224;
+      --accent2: #00b894;
+      --accent2-rgb: 0, 184, 148;
+      --text: #2d2d3a;
+      --text-strong: #111118;
+      --muted: #8888a0;
+      --glow: rgba(91, 82, 224, 0.1);
+      --particle-opacity: 0.5;
+      --grid-opacity: 0.05;
+      --nav-bg: rgba(245, 245, 250, 0.85);
+      --code-deco-opacity: 0.08;
+      --photo-border-opacity: 0.7;
+      --tag-bg: rgba(255, 255, 255, 0.9);
+      --shadow-color: rgba(0, 0, 0, 0.08);
+      --canvas-3d-bg: #f5f5fa;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #050508;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: transparent;
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: default;
+      transition: color 0.4s ease;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .section-title,
+    .hero-name,
+    .skill-card h3,
+    .project-info h3,
+    .timeline-item h3,
+    .timeline-item h4,
+    .scene-3d-name {
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .grid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(var(--accent-rgb), var(--grid-opacity)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), var(--grid-opacity)) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+      pointer-events: none;
+      transition: background 0.5s ease;
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.15);
+      transform: scale(1.05);
+    }
+
+    .theme-toggle svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 0.5s ease, opacity 0.3s ease;
+      position: absolute;
+    }
+
+    .theme-toggle .sun-icon {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+
+    .theme-toggle .moon-icon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="light"] .theme-toggle .sun-icon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="light"] .theme-toggle .moon-icon {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .nav-logo span {
+      color: var(--accent2);
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px 60px;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .hero-left {
+      flex: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(var(--accent-rgb), 0.08);
+      border: 1px solid rgba(var(--accent-rgb), 0.2);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      margin-bottom: 24px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .hero-name {
+      font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--text-strong) 0%, var(--accent) 50%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      color: var(--accent2);
+      font-weight: 600;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 30px rgba(var(--accent-rgb), 0.3);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 50px rgba(var(--accent-rgb), 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-right {
+      flex-shrink: 0;
+      perspective: 1000px;
+    }
+
+    .photo-3d-wrapper {
+      width: 380px;
+      height: 420px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out;
+    }
+
+    .photo-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transform-style: preserve-3d;
+      box-shadow: 0 20px 60px var(--shadow-color);
+      transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+    }
+
+    .photo-card::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, var(--accent), transparent, var(--accent2));
+      border-radius: 22px;
+      z-index: -1;
+      opacity: var(--photo-border-opacity);
+      transition: opacity 0.4s;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+
+    .photo-glare {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+      pointer-events: none;
+      transition: background 0.1s ease-out;
+      border-radius: 20px;
+    }
+
+    .photo-float-tag {
+      position: absolute;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--tag-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      transform: translateZ(40px);
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 15px var(--shadow-color);
+      transition: background 0.4s, border-color 0.4s, color 0.4s, box-shadow 0.4s;
+    }
+
+    .float-tag-1 {
+      top: 20px;
+      left: -40px;
+    }
+
+    .float-tag-2 {
+      bottom: 60px;
+      right: -50px;
+    }
+
+    .float-tag-3 {
+      top: 80px;
+      right: -30px;
+    }
+
+    .float-tag-4 {
+      bottom: 20px;
+      left: -30px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 1px dashed rgba(var(--accent-rgb), 0.15);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotateX(70deg);
+      pointer-events: none;
+      animation: orbitSpin 20s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      from {
+        transform: translate(-50%, -50%) rotateX(70deg) rotateZ(0deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg);
+      }
+    }
+
+    .orbit-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 15px var(--accent);
+      top: -4px;
+      left: 50%;
+    }
+
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-strong);
+    }
+
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin: 16px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ===== SKILLS GRID ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto 0;
+      padding: 0;
+    }
+
+    .skill-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--shadow-color);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 10px 40px rgba(var(--accent-rgb), 0.2), 0 0 30px rgba(var(--accent-rgb), 0.08);
+      background: var(--card-hover);
+    }
+
+    /* Shine effect for skill cards */
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: skewX(-25deg);
+      transition: left 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .skill-card:hover::before {
+      left: 200%;
+    }
+
+    .skill-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .skill-card:hover::after {
+      opacity: 1;
+    }
+
+    .skill-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 16px;
+      background: rgba(var(--accent-rgb), 0.1);
+      border: 1px solid rgba(var(--accent-rgb), 0.15);
+    }
+
+    .skill-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-strong);
+    }
+
+    .skill-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 24px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      transition: background 0.3s, border-color 0.3s, transform 0.2s;
+    }
+
+    /* Shine effect for tags */
+    .skill-tag::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: skewX(-25deg);
+      transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .skill-tag:hover::before,
+    .skill-tag.hover-active::before {
+      left: 200%;
+    }
+
+    .skill-tag:hover,
+    .skill-tag.hover-active {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .skill-tag img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .skill-tag .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+
+
+
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      padding: 50px 0;
+      margin: 60px auto;
+      max-width: 900px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: border-color 0.4s;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 40px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .scene-3d-container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 450px;
+      overflow: visible;
+    }
+
+    .scene-3d-container canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+      clip-path: inset(0);
+    }
+
+    .scene-3d-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      text-align: center;
+      padding: 0;
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .scene-3d-overlay::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle at 20% 20%, rgba(var(--accent-rgb), 0.18), transparent 22%),
+        radial-gradient(circle at 80% 30%, rgba(var(--accent2-rgb), 0.14), transparent 18%);
+      opacity: 0.8;
+      filter: blur(12px);
+      animation: sceneBgFlow 12s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .scene-3d-overlay>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-3d-name {
+      font-family: 'Brush Script MT', 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: var(--text-strong);
+      margin-bottom: 0;
+    }
+
+    @keyframes sceneBgFlow {
+      0% {
+        background-position: 0% 0%, 100% 100%;
+      }
+
+      50% {
+        background-position: 100% 100%, 0% 0%;
+      }
+
+      100% {
+        background-position: 0% 0%, 100% 100%;
+      }
+    }
+
+    .scene-3d-label {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--tag-bg);
+      backdrop-filter: blur(10px);
+      padding: 8px 18px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      pointer-events: none;
+      transition: background 0.4s, border-color 0.4s, color 0.4s;
+    }
+
+    /* ===== PROJECTS GRID SECTION ===== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 4px 25px var(--shadow-color);
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 45px rgba(var(--accent-rgb), 0.18);
+      background: var(--card-hover);
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover::after {
+      opacity: 1;
+    }
+
+    .project-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .project-card-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .status-badge.status-live {
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      border: 1px solid rgba(0, 212, 170, 0.3);
+    }
+
+    .status-badge.status-live::before {
+      background: #00d4aa;
+      box-shadow: 0 0 8px #00d4aa;
+      animation: pulse 2s infinite;
+    }
+
+    .status-badge.status-dev {
+      background: rgba(245, 158, 11, 0.12);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-badge.status-dev::before {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+      animation: pulse 2s infinite;
+    }
+
+    .status-badge.status-completed {
+      background: rgba(108, 99, 255, 0.12);
+      color: #a39eff;
+      border: 1px solid rgba(108, 99, 255, 0.3);
+    }
+
+    .status-badge.status-completed::before {
+      background: #a39eff;
+      box-shadow: 0 0 8px #a39eff;
+    }
+
+    /* Tech Stack Pills */
+    .project-tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .project-tech-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 100px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover .project-tech-pill,
+    .project-tech-pill:hover {
+      border-color: rgba(var(--accent-rgb), 0.35);
+      background: rgba(var(--accent-rgb), 0.1);
+      color: var(--text-strong);
+    }
+
+    /* Description Bullets */
+    .project-bullets {
+      list-style: none;
+      margin: 0 0 24px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-grow: 1;
+    }
+
+    .project-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .project-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent2);
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    /* Action Footer Buttons */
+    .project-card-footer {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .project-btn-primary {
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.25);
+    }
+
+    .project-btn-primary:hover {
+      box-shadow: 0 6px 25px rgba(var(--accent-rgb), 0.45);
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+
+    .project-btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .project-btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      background: rgba(var(--accent-rgb), 0.08);
+    }
+
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 400px;
+      transition: border-color 0.4s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 4px 30px var(--shadow-color);
+      position: relative;
+    }
+
+    .project-row:hover {
+      border-color: var(--accent);
+      box-shadow: 0 15px 50px rgba(var(--accent-rgb), 0.2);
+    }
+
+    .project-showcase {
+      background: #09090d;
+      border-right: 1px solid var(--border);
+      padding: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Mockup Base */
+    .mockup-container {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      background: #0d0d12;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      position: relative;
+      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.5s ease;
+    }
+
+    .project-row:hover .mockup-container {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      border-color: rgba(var(--accent-rgb), 0.4);
+    }
+
+    /* Custom Color Override for InterviewAI */
+    .project-row.interviewai-row:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 15px 50px rgba(56, 189, 248, 0.2);
+    }
+
+    .project-row.interviewai-row:hover .mockup-container {
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .mock-top-bar {
+      height: 36px;
+      background: #12121a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 12px;
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .mock-dots span.red {
+      background: #ff5f56;
+    }
+
+    .mock-dots span.yellow {
+      background: #ffbd2e;
+    }
+
+    .mock-dots span.green {
+      background: #27c93f;
+    }
+
+    .mock-logo {
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .mock-nav {
+      margin-left: auto;
+      display: flex;
+      gap: 12px;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .mock-nav span.active {
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .mock-app-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .mock-sidebar {
+      width: 36px;
+      background: #0f0f15;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 12px;
+      gap: 14px;
+    }
+
+    .sidebar-icon {
+      font-size: 12px;
+      opacity: 0.4;
+      cursor: pointer;
+    }
+
+    .sidebar-icon.active {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .mock-main-content {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Resume Mockup specific */
+    .featured-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .ai-badge {
+      align-self: flex-start;
+      background: rgba(108, 99, 255, 0.1);
+      border: 1px solid rgba(108, 99, 255, 0.2);
+      color: #a39eff;
+      font-size: 9px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+
+    .mock-headline {
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .mock-headline .gradient-text {
+      background: linear-gradient(135deg, #a39eff 0%, #00d4aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .mock-sub-desc {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.4;
+      max-width: 260px;
+      margin-bottom: 12px;
+    }
+
+    .mock-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .mock-btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .mock-btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 9px;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+
+    .mock-resume-preview {
+      background: #14141e;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .resume-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .resume-card-header h4 {
+      font-size: 10px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .resume-card-header p {
+      font-size: 8px;
+      color: rgba(255, 255, 255, 0.4);
+      margin: 0;
+    }
+
+    .resume-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: flex-end;
+    }
+
+    .score-badge {
+      font-size: 8px;
+      color: #00d4aa;
+      background: rgba(0, 212, 170, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .ai-enhanced {
+      font-size: 7px;
+      color: #a39eff;
+      background: rgba(108, 99, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Mock Interview Platform Specific */
+    .mock-interview-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 10px;
+      flex: 1;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .mock-webcam {
+      background: #14141e;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .webcam-mesh {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2px dashed var(--accent2);
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+
+    .webcam-mesh::before {
+      content: '👨‍💻';
+      font-size: 28px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .webcam-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 8px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .mock-chat {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .chat-bubble {
+      background: #14141e;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 9px;
+    }
+
+    .chat-bubble.interviewer {
+      border-left: 2px solid var(--accent);
+    }
+
+    .chat-bubble.feedback {
+      border-left: 2px solid var(--accent2);
+      background: rgba(0, 212, 170, 0.03);
+      color: #00d4aa;
+    }
+
+    .chat-label {
+      font-weight: 600;
+      margin-bottom: 2px;
+      color: #fff;
+    }
+
+    /* DevOps Mockup Specific */
+    .mock-terminal {
+      background: #08080c;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      font-size: 9px;
+      gap: 6px;
+    }
+
+    .term-line {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+    }
+
+    .term-input {
+      color: var(--accent2);
+    }
+
+    .term-success {
+      color: #00d4aa;
+      font-weight: 500;
+    }
+
+    .term-info {
+      color: #6c63ff;
+    }
+
+    .terminal-header {
+      height: 20px;
+      background: #12121a;
+      margin: -12px -12px 6px -12px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .term-title {
+      font-size: 8px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-left: 8px;
+    }
+
+    /* Right column Details */
+    .project-details {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-details-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .demo-pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: transparent;
+      text-decoration: none;
+    }
+
+    .demo-pill-btn:hover {
+      background: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+
+    .tech-tag-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tech-tag-pill {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.5);
+      border-radius: 100px;
+      padding: 5px 12px;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .project-details-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .project-title-large {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .project-desc-large {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .project-details-footer {
+      margin-top: auto;
+    }
+
+    .case-study-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s;
+    }
+
+    .case-study-link:hover {
+      color: var(--accent2);
+    }
+
+    .case-study-link .arrow {
+      transition: transform 0.3s;
+    }
+
+    .case-study-link:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Decorative background glass shape */
+    .decorative-glass-flask {
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.08), transparent 60%),
+        radial-gradient(circle at 75% 75%, rgba(108, 99, 255, 0.08), transparent 75%);
+      border-radius: 50%;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset -10px -10px 30px rgba(0, 0, 0, 0.4),
+        inset 10px 10px 30px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .timeline {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+      padding: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px var(--shadow-color);
+    }
+
+    .timeline-item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 5px 30px rgba(var(--accent-rgb), 0.08);
+      background: var(--card-hover);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 28px;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent);
+      transition: border-color 0.4s;
+    }
+
+    .timeline-date {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
+
+    .timeline-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-strong);
+    }
+
+    .timeline-item h4 {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+
+    @media (min-width: 900px) {
+      .resume-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+    }
+
+    .scroll-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .scroll-page-content {
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .scroll-page-content.left {
+        width: 60%;
+        padding-right: 20px;
+        margin-left: 2%;
+        /* Added a slight left margin */
+      }
+
+      .scroll-page-content.right {
+        width: 60%;
+        margin-left: auto;
+        padding-left: 20px;
+        margin-right: 2%;
+        /* Added a slight right margin */
+      }
+    }
+
+    .resume-col .section-header {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .resume-col .section-line {
+      margin: 20px 0 0 0;
+    }
+
+    .contact-wrapper p {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-wrapper p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px var(--shadow-color);
+    }
+
+    .contact-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 5px 20px rgba(var(--accent-rgb), 0.1);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 30px 40px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      transition: border-color 0.4s;
+    }
+
+    .code-deco {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: rgba(var(--accent-rgb), var(--code-deco-opacity));
+      pointer-events: none;
+      white-space: pre;
+      user-select: none;
+      transition: color 0.4s;
+    }
+
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 40px;
+      }
+
+      .hero-name {
+        font-size: 36px;
+      }
+
+      .photo-3d-wrapper {
+        width: 280px;
+        height: 320px;
+      }
+
+      .hero-desc {
+        margin: 0 auto 32px;
+      }
+
+      .hero-btns {
+        justify-content: center;
+      }
+
+      .stats-bar {
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .float-tag-1,
+      .float-tag-2,
+      .float-tag-3,
+      .float-tag-4 {
+        display: none;
+      }
+
+      .orbit-ring {
+        display: none;
+      }
+
+      section {
+        padding: 60px 20px;
+      }
+
+      .scene-3d-container {
+        height: 300px;
+      }
+
+      .skills-curve-wrapper {
+        height: 420px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .skill-card {
+        width: 100%;
+        padding: 20px;
+      }
+
+      /* Project section mobile fix */
+      .project-row {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .project-showcase {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+      }
+
+      .project-details {
+        padding: 24px;
+        min-height: 220px;
+      }
+
+      .decorative-glass-flask {
+        width: 100px;
+        height: 100px;
+        right: -10px;
+        bottom: -10px;
+      }
+    }
+
+    /* Interactive Constellation Tooltip */
+    .skill-tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -110%);
+      background: rgba(10, 10, 15, 0.85);
+      border: 1px solid rgba(108, 99, 255, 0.35);
+      border-radius: 12px;
+      padding: 12px 16px;
+      width: 220px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(108, 99, 255, 0.15);
+    }
+
+    .skill-tooltip.active {
+      opacity: 1;
+    }
+
+    .tooltip-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 6px;
+    }
+
+    .tooltip-icon {
+      font-size: 16px;
+    }
+
+    .tooltip-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tooltip-meta {
+      font-size: 11px;
+      color: #6b6b80;
+      margin-bottom: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tooltip-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .tooltip-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #6b6b80;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tooltip-bar-val {
+      color: #00d4aa;
+      font-weight: 600;
+    }
+
+    .tooltip-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .tooltip-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6c63ff, #00d4aa);
+      border-radius: 2px;
+      transition: width 0.4s ease-out;
+    }
+
+    /* Neural Activation HUD */
+    .neural-hud {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 10, 0.85);
+      backdrop-filter: blur(16px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .neural-hud.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .hud-window {
+      width: 90%;
+      max-width: 700px;
+      height: 70vh;
+      background: rgba(10, 10, 15, 0.95);
+      border: 1px solid #6c63ff;
+      border-radius: 16px;
+      box-shadow: 0 0 50px rgba(108, 99, 255, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.9);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .neural-hud.active .hud-window {
+      transform: scale(1);
+    }
+
+    .hud-header {
+      background: rgba(108, 99, 255, 0.1);
+      border-bottom: 1px solid #1e1e2a;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hud-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 14px;
+      color: #ffffff;
+      letter-spacing: 1px;
+      text-shadow: 0 0 10px rgba(108, 99, 255, 0.5);
+    }
+
+    .hud-close {
+      background: transparent;
+      border: none;
+      color: #6b6b80;
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .hud-close:hover {
+      color: #ff6b9d;
+      transform: scale(1.1);
+    }
+
+    .hud-content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #00d4aa;
+      display: flex;
+      flex-direction: column;
+      background: #050508;
+      position: relative;
+    }
+
+    .hud-content::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      z-index: 2;
+      background-size: 100% 4px, 6px 100%;
+      pointer-events: none;
+    }
+
+    .terminal-log {
+      white-space: pre-wrap;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ===== SKILLS MARQUEE ===== */
+    .skills-marquee-section {
+      width: 100%;
+      padding: 32px 0 48px;
+      overflow: hidden;
+      position: relative;
+      z-index: 1;
+    }
+
+    .marquee-row {
+      display: flex;
+      gap: 14px;
+      width: max-content;
+      margin-bottom: 14px;
+    }
+
+    .marquee-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .marquee-row.row-1 {
+      animation: marqueeL 28s linear infinite;
+    }
+
+    .marquee-row.row-2 {
+      animation: marqueeR 32s linear infinite;
+    }
+
+    .marquee-row:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeL {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes marqueeR {
+      0% {
+        transform: translateX(-50%);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 100px;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      transition: background 0.25s, border-color 0.25s, transform 0.2s;
+      cursor: default;
+    }
+
+    .skill-pill:hover {
+      background: rgba(108, 99, 255, 0.12);
+      border-color: rgba(108, 99, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .skill-pill img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .skill-pill .pill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skill-pill span {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    .marquee-fade {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+
+    /* ===== EDITORIAL HERO ===== */
+    .hero-editorial {
+      min-height: 100vh;
+      position: relative;
+      z-index: 2;
+      background: transparent;
+      overflow: visible;
+      padding: 100px 6% 4% 6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-editorial-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .hero-header-section {
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title-main {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 15vw, 16rem);
+      font-weight: 300;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 0.03em;
+      align-items: center;
+      user-select: none;
+    }
+
+    .hero-title-main span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: letterFadeUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) var(--delay, 0s) forwards;
+      transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    @keyframes letterFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hover effect for individual letters */
+    .hero-title-main span:hover {
+      transform: translateY(-8px) scale(1.15) rotate(3deg);
+      color: #00d4aa;
+      text-shadow: 0 0 25px rgba(0, 212, 170, 0.5);
+    }
+
+    .hero-title-main span:nth-child(even):hover {
+      color: #6c63ff;
+      text-shadow: 0 0 25px rgba(108, 99, 255, 0.5);
+    }
+
+    .fade-up-element {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: elementFadeUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) var(--delay, 0s) forwards;
+    }
+
+    @keyframes elementFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title-o {
+      position: relative;
+    }
+
+    @keyframes crystalShine {
+
+      0%,
+      100% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        filter: drop-shadow(0 0 8px rgba(0, 212, 170, 0.6)) brightness(1);
+      }
+
+      50% {
+        transform: translate(-50%, -50%) scale(1.25) rotate(45deg);
+        filter: drop-shadow(0 0 20px rgba(0, 212, 170, 1)) brightness(1.4);
+      }
+    }
+
+    .hero-title-o::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 0.18em;
+      height: 0.18em;
+      background: radial-gradient(circle at center, #ffffff 0%, #00ffcc 30%, #00d4aa 100%);
+      clip-path: polygon(50% 0%, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0% 50%, 43% 43%);
+      animation: crystalShine 4s infinite ease-in-out;
+    }
+
+    .hero-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.3) 20%, rgba(0, 212, 170, 0.3) 80%, transparent);
+      margin-top: 15px;
+    }
+
+    .hero-body-section {
+      display: flex;
+      position: relative;
+      flex: 1;
+      width: 100%;
+    }
+
+    .hero-content-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      max-width: 500px;
+      z-index: 3;
+      padding-bottom: 20px;
+    }
+
+    .hero-role-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+      color: #00d4aa;
+      letter-spacing: 0.15em;
+      font-weight: 400;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(0, 212, 170, 0.3);
+      padding-bottom: 5px;
+    }
+
+    .hero-desc-para {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.7);
+      border-left: 2px solid #6c63ff;
+      padding-left: 15px;
+      margin: 10px 0;
+    }
+
+    .hero-signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 6.5vw, 4.5rem);
+      color: #6c63ff;
+      margin-left: 10px;
+      transform: rotate(-3deg);
+      user-select: none;
+    }
+
+    .hero-location {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-character-wrapper {
+      position: relative;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .hero-character {
+      position: absolute;
+      z-index: 2;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 86vh;
+      max-height: 780px;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      opacity: 0;
+      will-change: transform;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      color: rgba(255, 255, 255, 0.3);
+      opacity: 0;
+      animation: heroFadeIn 1s ease 1.5s forwards;
+    }
+
+    .hero-scroll-hint svg {
+      animation: scrollBounce 2.5s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    .hero-dark-transition {
+      height: 0;
+      display: none;
+    }
+
+    /* Nav hero mode — transparent over dark hero */
+    nav.nav-on-hero {
+      background: transparent;
+      border-bottom-color: transparent;
+      backdrop-filter: none;
+    }
+
+    /* Responsive editorial hero */
+    @media (max-width: 900px) {
+
+      /* Navbar mobile fix */
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-logo {
+        font-size: 16px;
+        line-height: 1.2;
+      }
+
+      .nav-right {
+        display: none;
+      }
+
+      .nav-center {
+        gap: 0;
+        margin-left: auto;
+        max-width: calc(100% - 90px);
+        display: flex;
+        align-items: center;
+      }
+
+      .nav-links {
+        gap: 16px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        scrollbar-width: none;
+        display: flex;
+        align-items: center;
+        padding: 4px 0;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        font-size: 11px;
+        line-height: 1.2;
+      }
+
+      .hero-editorial {
+        padding-top: 80px;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .hero-editorial-inner {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        gap: 20px;
+      }
+
+      .hero-header-section {
+        order: 1;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-title-main {
+        font-size: clamp(2.6rem, 12vw, 4.8rem);
+      }
+
+      .hero-character-scroll-wrapper {
+        position: relative !important;
+        order: 2;
+        height: auto !important;
+      }
+
+      .hero-character-parallax {
+        position: relative !important;
+        height: auto !important;
+      }
+
+      .hero-character {
+        position: relative;
+        left: auto;
+        height: auto;
+        width: 100%;
+        max-width: 280px;
+        margin: -80px auto 20px auto;
+        z-index: 2;
+        display: block;
+        animation: characterSlideUpMobile 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.5s forwards;
+      }
+
+      @keyframes characterSlideUpMobile {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-body-section {
+        order: 3;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        width: 100%;
+        margin-top: 0;
+      }
+
+      .hero-content-left {
+        align-items: center;
+        max-width: 100%;
+        padding-bottom: 20px;
+      }
+
+      .hero-role-title {
+        font-size: 1.1rem;
+      }
+
+      .hero-desc-para {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        border-left: none;
+        border-top: 1px solid #6c63ff;
+        border-bottom: 1px solid #6c63ff;
+        padding: 10px 0;
+        margin: 15px 0;
+      }
+
+      .hero-signature {
+        font-size: 2.3rem;
+      }
+
+      .hero-location {
+        font-size: 0.85rem;
+      }
+
+      .hero-scroll-hint {
+        order: 4;
+        position: relative;
+        bottom: auto;
+        left: auto;
+        transform: none;
+        margin: 20px auto 40px auto;
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-wrapper p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 5;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      backdrop-filter: blur(8px);
+    }
+
+    .contact-link:hover {
+      background: rgba(108, 99, 255, 0.15);
+      border-color: rgba(108, 99, 255, 0.5);
+      color: #00d4aa;
+      box-shadow: 0 10px 20px rgba(108, 99, 255, 0.1);
+    }
+
+    .contact-link svg {
+      width: 18px;
+      height: 18px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav>
+    <div class="nav-logo">&lt;<span>Dev</span>/&gt;</div>
+    <div class="nav-center">
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-status">Available for hire</div>
+    </div>
+  </nav>
+
+  <section class="hero-editorial" id="home">
+    <div class="hero-editorial-inner">
+      <div class="hero-header-section">
+        <h1 class="hero-title-main">
+          <span style="--delay: 0.1s">P</span><span class="hero-title-o" style="--delay: 0.15s">O</span><span
+            style="--delay: 0.2s">R</span><span style="--delay: 0.25s">T</span><span style="--delay: 0.3s">F</span><span
+            style="--delay: 0.35s">O</span><span style="--delay: 0.4s">L</span><span
+            style="--delay: 0.45s">I</span><span class="hero-title-o" style="--delay: 0.5s">O</span>
+        </h1>
+        <div class="hero-divider"></div>
+      </div>
+
+      <div class="hero-body-section">
+        <div class="hero-content-left">
+          <div class="hero-role-title fade-up-element" style="--delay: 0.6s">Developer & Creative Engineer</div>
+          <p class="hero-desc-para fade-up-element" style="--delay: 0.7s">
+            I craft thoughtful software experiences that solve complex problems, build scalable systems, and make
+            lasting impressions.
+          </p>
+          <div class="hero-signature fade-up-element" style="--delay: 0.8s">Srushti Shivanwar</div>
+          <div class="hero-location fade-up-element" style="--delay: 0.9s">Based in India</div>
+        </div>
+      </div>
+
+      <div class="hero-character-scroll-wrapper"
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;">
+        <div class="hero-character-parallax" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+          <img class="hero-character" src="assets/myimage.png" alt="Srushti Shivanwar" style="pointer-events: auto;">
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 18 18">
+          <path d="M9 3v12M4 10l5 5 5-5" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-dark-transition"></div>
+
+  <section id="about" style="position: relative; overflow: visible;">
+    <!-- 3D Twinkling Stars Background -->
+    <div class="scene-3d-container" id="scene3d-hero"
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; margin: 0; padding: 0;"></div>
+
+    <style>
+      /* ===== ABOUT SECTION ===== */
+      .about-section-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      .about-layout {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        position: relative;
+      }
+
+      /* --- IMAGE SIDE --- */
+      .about-image-side {
+        flex-shrink: 0;
+        position: relative;
+        width: 380px;
+        height: 440px;
+      }
+
+      .about-circle-glow {
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--accent-rgb), 0.2) 0%, rgba(var(--accent2-rgb), 0.08) 50%, transparent 70%);
+        filter: blur(50px);
+        animation: aboutGlowPulse 4s ease-in-out infinite alternate;
+        pointer-events: none;
+      }
+
+      @keyframes aboutGlowPulse {
+        0% {
+          opacity: 0.4;
+          transform: translateX(-50%) scale(1);
+        }
+
+        100% {
+          opacity: 0.9;
+          transform: translateX(-50%) scale(1.12);
+        }
+      }
+
+      .about-circle-ring {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        background: conic-gradient(from 0deg, var(--accent), var(--accent2), transparent, var(--accent)) border-box;
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: aboutRingSpin 8s linear infinite;
+        opacity: 0.5;
+      }
+
+      @keyframes aboutRingSpin {
+        to {
+          transform: translateX(-50%) rotate(360deg);
+        }
+      }
+
+      .about-img-circle {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: linear-gradient(160deg, rgba(var(--accent-rgb), 0.08), rgba(var(--accent2-rgb), 0.05));
+        border: 2px solid rgba(var(--accent-rgb), 0.25);
+        box-shadow:
+          0 10px 40px rgba(0, 0, 0, 0.5),
+          0 0 80px rgba(var(--accent-rgb), 0.06);
+      }
+
+      .about-img-circle img {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 360px;
+        height: auto;
+        display: block;
+      }
+
+      .about-img-popout {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 360px;
+        height: auto;
+        z-index: 3;
+        clip-path: inset(0 0 53% 0);
+        filter: drop-shadow(0 -8px 20px rgba(0, 0, 0, 0.5));
+        pointer-events: none;
+      }
+
+      .about-deco-dot {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+        opacity: 0.35;
+        animation: aboutDotFloat 5s ease-in-out infinite alternate;
+      }
+
+      .about-deco-dot:nth-child(1) {
+        top: 30px;
+        left: 20px;
+        animation-delay: 0s;
+      }
+
+      .about-deco-dot:nth-child(2) {
+        top: 80px;
+        right: 10px;
+        animation-delay: 1.5s;
+        background: var(--accent2);
+      }
+
+      .about-deco-dot:nth-child(3) {
+        bottom: 50px;
+        left: 10px;
+        animation-delay: 3s;
+      }
+
+      @keyframes aboutDotFloat {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 0.25;
+        }
+
+        100% {
+          transform: translateY(-10px) scale(1.3);
+          opacity: 0.6;
+        }
+      }
+
+      /* --- TEXT SIDE (No box — clean like reference) --- */
+      .about-text-side {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .about-top-badge {
+        display: inline-block;
+        padding: 8px 18px;
+        border-radius: 6px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--accent2);
+        background: rgba(var(--accent2-rgb), 0.1);
+        border: 1px solid rgba(var(--accent2-rgb), 0.2);
+        margin-bottom: 28px;
+      }
+
+      .about-heading-big {
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(36px, 4.5vw, 52px);
+        font-weight: 800;
+        line-height: 1.15;
+        color: var(--text-strong);
+        margin-bottom: 8px;
+        letter-spacing: -0.03em;
+      }
+
+      .about-heading-big .name-gradient {
+        background: linear-gradient(135deg, var(--accent), #a78bfa, var(--accent2));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      /* Typing cursor */
+      .typing-cursor {
+        display: inline-block;
+        width: 3px;
+        height: 0.9em;
+        background: var(--accent);
+        margin-left: 4px;
+        vertical-align: baseline;
+        position: relative;
+        top: 0.05em;
+        animation: cursorBlink 0.7s step-end infinite;
+      }
+
+      @keyframes cursorBlink {
+
+        0%,
+        100% {
+          opacity: 1;
+        }
+
+        50% {
+          opacity: 0;
+        }
+      }
+
+      .about-tagline {
+        font-family: 'Inter', sans-serif;
+        font-size: clamp(28px, 3.5vw, 42px);
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text-strong);
+        margin-bottom: 24px;
+        letter-spacing: -0.02em;
+      }
+
+      .about-desc-text {
+        font-size: 16px;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 540px;
+        margin-bottom: 16px;
+        text-align: justify;
+      }
+
+      .about-desc-text strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .about-cta-row {
+        display: flex;
+        gap: 14px;
+        margin-top: 32px;
+        flex-wrap: wrap;
+      }
+
+      .about-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 28px;
+        border-radius: 10px;
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+      }
+
+      .about-btn-primary {
+        background: linear-gradient(135deg, var(--accent), #8b5cf6);
+        color: #fff;
+        box-shadow: 0 4px 20px rgba(var(--accent-rgb), 0.35);
+      }
+
+      .about-btn-primary:hover {
+        box-shadow: 0 6px 30px rgba(var(--accent-rgb), 0.5);
+        transform: translateY(-2px);
+      }
+
+      .about-btn-outline {
+        background: transparent;
+        color: var(--text);
+        border: 1.5px solid var(--border);
+      }
+
+      .about-btn-outline:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .about-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+      }
+
+      .about-tech-row {
+        margin-top: 44px;
+      }
+
+      .about-tech-label {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .about-tech-icons {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .about-tech-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        transition: all 0.3s ease;
+        padding: 7px;
+      }
+
+      .about-tech-icon:hover {
+        background: rgba(var(--accent-rgb), 0.1);
+        border-color: rgba(var(--accent-rgb), 0.25);
+        transform: translateY(-3px) scale(1.1);
+        box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.12);
+      }
+
+      .about-tech-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* --- RESPONSIVE --- */
+      @media (max-width: 960px) {
+        .about-layout {
+          flex-direction: column;
+          gap: 50px;
+          text-align: center;
+        }
+
+        .about-image-side {
+          width: 320px;
+          height: 380px;
+        }
+
+        .about-circle-ring {
+          width: 300px;
+          height: 300px;
+        }
+
+        .about-img-circle {
+          width: 280px;
+          height: 280px;
+        }
+
+        .about-img-circle img,
+        .about-img-popout {
+          width: 300px;
+        }
+
+        .about-img-popout {
+          clip-path: inset(0 0 48% 0);
+        }
+
+        .about-heading-big {
+          font-size: clamp(30px, 6vw, 42px);
+        }
+
+        .about-tagline {
+          font-size: clamp(24px, 5vw, 34px);
+        }
+
+        .about-desc-text {
+          max-width: 100%;
+        }
+
+        .about-cta-row {
+          justify-content: center;
+        }
+
+        .about-tech-row {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .about-tech-icons {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .about-image-side {
+          width: 260px;
+          height: 320px;
+        }
+
+        .about-circle-ring {
+          width: 240px;
+          height: 240px;
+        }
+
+        .about-img-circle {
+          width: 230px;
+          height: 230px;
+        }
+
+        .about-img-circle img,
+        .about-img-popout {
+          width: 250px;
+        }
+
+        .about-cta-row {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .about-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+
+    <div class="about-section-inner">
+      <div class="section-header">
+        <div class="section-label">// who am i</div>
+        <h2 class="section-title">About Me</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="about-layout">
+        <!-- IMAGE SIDE -->
+        <div class="about-image-side">
+          <div class="about-circle-glow"></div>
+          <div class="about-circle-ring"></div>
+          <div class="about-img-circle">
+            <img src="./assets/About.png" alt="Srushti Shivanwar">
+          </div>
+          <img src="./assets/About.png" alt="" class="about-img-popout" aria-hidden="true">
+          <div class="about-deco-dot"></div>
+          <div class="about-deco-dot"></div>
+          <div class="about-deco-dot"></div>
+        </div>
+
+        <!-- TEXT SIDE — No box, clean layout -->
+        <div class="about-text-side">
+          <div class="about-top-badge">Developer & Creative Engineer</div>
+
+          <h3 class="about-heading-big" id="about-typing-heading">
+            <span id="about-typed-text"></span><span class="typing-cursor"></span>
+          </h3>
+          <div class="about-tagline">I build things for the web.</div>
+
+          <p class="about-desc-text">
+            I am a <strong>Computer Science undergraduate</strong> building full-stack, AI-integrated applications from
+            the database up. Skilled across <strong>React, Next.js, Node.js, and Python</strong>, I specialize in
+            architecting secure REST APIs, optimizing PostgreSQL queries, and integrating LLMs and speech-to-text into
+            production applications.
+          </p>
+          <p class="about-desc-text">
+            With <strong>200+ DSA problems solved</strong>, experience building an OTT streaming platform for
+            <strong>50+ web series</strong>, and leading a 3-day tech bootcamp for <strong>250+ participants</strong>, I
+            blend analytical rigor with leadership to build smarter, user-centric web tools.
+          </p>
+
+          <div class="about-cta-row">
+            <a href="projects.html" class="about-btn about-btn-primary">
+              View My Work
+              <svg viewBox="0 0 24 24">
+                <path d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+            <a href="https://drive.google.com/file/d/1G7JIpVrctaozie_8wDdRUhK0t8vGDaXz/view?usp=sharing"
+              class="about-btn about-btn-outline">
+              Download CV
+              <svg viewBox="0 0 24 24">
+                <path d="M12 5v14M5 12l7 7 7-7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="about-tech-row">
+
+            <div class="about-tech-icons">
+              <div class="about-tech-icon"><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/html5/html5-original.svg" alt="HTML5">
+              </div>
+              <div class="about-tech-icon"><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/css3/css3-original.svg" alt="CSS3">
+              </div>
+              <div class="about-tech-icon"><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/javascript/javascript-original.svg"
+                  alt="JavaScript"></div>
+              <div class="about-tech-icon"><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/typescript/typescript-original.svg"
+                  alt="TypeScript"></div>
+              <div class="about-tech-icon"><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/react/react-original.svg" alt="React">
+              </div>
+              <div class="about-tech-icon"><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/nextjs/nextjs-original.svg"
+                  alt="Next.js" style="filter: invert(1)"></div>
+              <div class="about-tech-icon"><img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/nodejs/nodejs-original.svg"
+                  alt="Node.js"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num" data-target="10">0</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="25">0</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="50">0</div>
+      <div class="stat-label">Commits</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="1000">0</div>
+      <div class="stat-label">Cups of Coffee</div>
+    </div>
+  </div>
+
+  <section id="skills" style="padding-bottom: 0;">
+    <div class="section-header">
+      <div class="section-label">// what I work with</div>
+      <h2 class="section-title">Tech Stack & Skills</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid" id="skillsGrid">
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>Frontend</h3>
+        <p>Building responsive, performant & modern user interfaces with cutting-edge frameworks.</p>
+        <div class="skill-tags">
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/react/react-original.svg"
+              alt=""><span>React.js</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/nextjs/nextjs-original.svg" alt=""
+              style="filter:invert(1)"><span>Next.js</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/javascript/javascript-original.svg"
+              alt=""><span>JavaScript</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/tailwindcss/tailwindcss-plain.svg"
+              alt=""><span>Tailwind CSS</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/bootstrap/bootstrap-original.svg"
+              alt=""><span>Bootstrap</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/html5/html5-original.svg"
+              alt=""><span>HTML/CSS</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/framer.svg" alt=""
+              style="filter:invert(1)"><span>Framer Motion</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/greensock.svg" alt=""
+              style="filter:invert(1)"><span>GSAP</span></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <h3>Backend</h3>
+        <p>Designing robust server-side architectures and RESTful APIs.</p>
+        <div class="skill-tags">
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/nodejs/nodejs-original.svg"
+              alt=""><span>Node.js</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/php/php-original.svg"
+              alt=""><span>PHP</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/python/python-original.svg"
+              alt=""><span>Python</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/java/java-original.svg"
+              alt=""><span>Java</span></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <h3>Database</h3>
+        <p>Managing data at scale with relational and NoSQL databases.</p>
+        <div class="skill-tags">
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/postgresql/postgresql-original.svg"
+              alt=""><span>PostgreSQL</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/mongodb/mongodb-original.svg"
+              alt=""><span>MongoDB</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/mysql/mysql-original.svg"
+              alt=""><span>SQL</span></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <h3>AI Tools</h3>
+        <p>Applying data science and ML frameworks for intelligent applications.</p>
+        <div class="skill-tags">
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/pandas/pandas-original.svg" alt=""
+              style="filter:invert(1)"><span>Pandas</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/numpy/numpy-original.svg"
+              alt=""><span>NumPy</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/tensorflow/tensorflow-original.svg"
+              alt=""><span>TensorFlow</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/openai.svg" alt=""
+              style="filter:invert(1)"><span>OpenAI API</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/openai.svg" alt=""
+              style="filter:invert(1)"><span>ChatGPT</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/anthropic.svg" alt=""
+              style="filter:invert(1)"><span>Claude</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/astro.svg" alt=""
+              style="filter:invert(1)"><span>Antigravity</span></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <h3>Tools & DevOps</h3>
+        <p>Leveraging developer tools and containerization for efficient workflows.</p>
+        <div class="skill-tags">
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/git/git-original.svg"
+              alt=""><span>Git</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/github/github-original.svg" alt=""
+              style="filter:invert(1)"><span>GitHub</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/docker/docker-original.svg"
+              alt=""><span>Docker</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/linux/linux-original.svg"
+              alt=""><span>Linux</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/vercel/vercel-original.svg" alt=""
+              style="filter:invert(1)"><span>Vercel</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/vscode/vscode-original.svg"
+              alt=""><span>VS Code</span></div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧠</div>
+        <h3>Core CS</h3>
+        <p>Strong foundation in CS theory, problem solving & system-level understanding.</p>
+        <div class="skill-tags">
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/databricks.svg" alt=""
+              style="filter:invert(1)"><span>Data Structures</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/algolia.svg" alt=""
+              style="filter:invert(1)"><span>Algorithms</span></div>
+          <div class="skill-tag"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/cloudflare.svg" alt=""
+              style="filter:invert(1)"><span>Networks</span></div>
+          <div class="skill-tag"><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/icons/cplusplus/cplusplus-original.svg"
+              alt=""><span>C/C++</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Holographic Neural HUD -->
+  <div class="neural-hud" id="neuralHud">
+    <div class="hud-window">
+      <div class="hud-header">
+        <div class="hud-title">🧠 NEURAL LINK INITIALIZED: TENSORFLOW CORE</div>
+        <button class="hud-close" id="hudClose">&times;</button>
+      </div>
+      <div class="hud-content">
+        <div class="terminal-log" id="terminalLog"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="section-header">
+      <div class="section-label">// selected work</div>
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Project 1: AI Mock Interview Platform -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">AI Mock Interview Platform</h3>
+          <span class="status-badge status-live">Live</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">Next.js</span>
+          <span class="project-tech-pill">React</span>
+          <span class="project-tech-pill">MongoDB</span>
+          <span class="project-tech-pill">Clerk</span>
+          <span class="project-tech-pill">Groq (Llama 3)</span>
+          <span class="project-tech-pill">Whisper API</span>
+          <span class="project-tech-pill">TensorFlow.js</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Developed an AI platform for mock interviews, aptitude tests, AI feedback, and career guidance.</li>
+          <li>Integrated Groq (Llama 3), Whisper API, and TensorFlow.js for AI evaluation, speech-to-text, and
+            webcam-based proctoring.</li>
+        </ul>
+        <div class="project-card-footer">
+          <!-- TODO: Replace "#" with actual Live Demo URL -->
+          <a href="https://ai-mock-interview-platform-l6nfm528e.vercel.app" class="project-btn project-btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            Live Demo
+          </a>
+          <!-- TODO: Replace "#" with actual GitHub repository URL -->
+          <a href="https://github.com/Srushti1427/AI-Mock-Interview-Platform.git"
+            class="project-btn project-btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2: AI-Based Smart Timetable & Faculty Workload Optimization System -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">AI-Based Smart Timetable &amp; Faculty Workload Optimization System</h3>
+          <span class="status-badge status-dev">In Development</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">Next.js</span>
+          <span class="project-tech-pill">FastAPI</span>
+          <span class="project-tech-pill">PostgreSQL</span>
+          <span class="project-tech-pill">Google OR-Tools CP-SAT</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Developing an intelligent scheduling system for conflict-free timetables and faculty workload
+            optimization.</li>
+          <li>Uses Google OR-Tools CP-SAT to handle faculty availability, preferences, rooms, sections, and
+            institutional constraints.</li>
+          <li>Supports dynamic re-optimization, conflict detection, workload analytics, and timetable versioning.</li>
+        </ul>
+        <div class="project-card-footer">
+
+        </div>
+      </div>
+
+      <!-- Project 3: Journal Craft – Digital Scrapbooking Platform -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">Journal Craft – Digital Scrapbooking Platform</h3>
+          <span class="status-badge status-dev">In Development</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">React</span>
+          <span class="project-tech-pill">TypeScript</span>
+          <span class="project-tech-pill">Node.js</span>
+          <span class="project-tech-pill">Express.js</span>
+          <span class="project-tech-pill">MongoDB</span>
+          <span class="project-tech-pill">JWT</span>
+          <span class="project-tech-pill">Tailwind CSS</span>
+          <span class="project-tech-pill">Framer Motion</span>
+          <span class="project-tech-pill">Three.js</span>
+          <span class="project-tech-pill">Zustand</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Developing a full-stack digital journaling platform with customizable templates and drag-and-drop editing.
+          </li>
+          <li>Building a layered editor supporting 20+ customizable templates and drag-and-drop elements (text, images,
+            stickers, fonts), with interactive page-turn animations powered by Three.js and Framer Motion.</li>
+        </ul>
+        <div class="project-card-footer">
+
+        </div>
+      </div>
+
+      <!-- Project 4: Finance Dashboard Backend -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">Finance Dashboard Backend</h3>
+          <span class="status-badge status-completed">Completed</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">Node.js</span>
+          <span class="project-tech-pill">Express.js</span>
+          <span class="project-tech-pill">PostgreSQL</span>
+          <span class="project-tech-pill">Prisma</span>
+          <span class="project-tech-pill">JWT</span>
+          <span class="project-tech-pill">REST API</span>
+        </div>
+        <ul class="project-bullets">
+          <li>Developed a secure finance backend with JWT authentication and RBAC for Viewer, Analyst, and Admin roles.
+          </li>
+          <li>Implemented CRUD, validation, pagination, filtering, and soft-delete operations across 5+ REST endpoints,
+            with role-based dashboard analytics for 3 user roles (Viewer, Analyst, Admin).</li>
+        </ul>
+        <div class="project-card-footer">
+
+          <!-- TODO: Replace "#" with actual GitHub repository URL -->
+          <a href="https://github.com/Srushti1427/finance-dashboard-backend.git"
+            class="project-btn project-btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="experience" class="scroll-page">
+    <div class="scroll-page-content left">
+      <div class="resume-col">
+        <div class="section-header">
+          <div class="section-label">// career path</div>
+          <h2 class="section-title">Experience</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">Jan 2024 - March 2024</div>
+            <h3>Full Stack Developer Intern</h3>
+            <h4>RB Tech Services, Ahmednagar</h4>
+            <p>Developed responsive web applications named (WEBTV) the dynamic content platform using HTML, CSS,
+              JavaScript,
+              and PHP.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">May 2025 - June 2025</div>
+            <h3>Personality Development Intern</h3>
+            <h4>Younity, Delhi</h4>
+            <p>Completed structured training in communication, leadership, and decision-making and awarded as Best
+              Decision
+              Maker for analytical thinking and problem-solving ability</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="responsibility" class="scroll-page">
+    <div class="scroll-page-content right">
+      <div class="resume-col">
+        <div class="section-header">
+          <div class="section-label">// leadership</div>
+          <h2 class="section-title">Position of Responsibility</h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2026</div>
+            <h3> Website and Media Executive</h3>
+            <p>Training and Placement Cell, SGGSIE&T</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026</div>
+            <h3>Workshop and Internship Executive</h3>
+            <p>Training and Placement Cell, SGGSIE&T</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026</div>
+            <h3>Head of Finance</h3>
+            <p>CSE Departmental Club, SGGSIE&T</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2025</div>
+            <h3>Student Coordinator</h3>
+            <p>Training and Placement Cell, SGGSIE&T</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <div class="section-label">// let's connect</div>
+      <h2 class="section-title">Get In Touch</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-wrapper">
+      <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of something amazing.
+        Let's build something great together.</p>
+      <div class="contact-links">
+        <a href="mailto:srushtishivanwar24@gmail.com" class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          Email Me
+        </a>
+        <a href="https://github.com/Srushti1427" class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+            </path>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/srushti-shivanwar-069046343" class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://drive.google.com/file/d/1G7JIpVrctaozie_8wDdRUhK0t8vGDaXz/view?usp=sharing"
+          class="contact-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          Resume
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&lt;/&gt; Built with passion &amp; caffeine By Srushti &nbsp;•&nbsp; © 2026</p>
+  </footer>
+  <script type="module">
+    import * as THREE from 'three';
+
+    // ===== THEME =====
+    const currentTheme = 'dark';
+    document.documentElement.setAttribute('data-theme', 'dark');
+
+    function getThemeColors() {
+      const isDark = true;
+      return {
+        bg: isDark ? 0x0a0a0f : 0xf5f5fa,
+        accent: isDark ? 0x6c63ff : 0x5b52e0,
+        accent2: isDark ? 0x00d4aa : 0x00b894,
+        gridHelper: isDark ? 0x1a1a2e : 0xe0e0f0,
+        particleOpacity: isDark ? 0.6 : 0.35,
+        envIntensity: isDark ? 0.4 : 1.2,
+        ambientIntensity: isDark ? 0.3 : 0.8,
+        isDark
+      };
+    }
+
+    // ===== CUBE RENDER TARGET FOR GLASS REFLECTIONS =====
+    function createEnvMap(renderer, scene) {
+      const cubeRT = new THREE.WebGLCubeRenderTarget(128);
+      const cubeCamera = new THREE.CubeCamera(0.1, 100, cubeRT);
+      cubeCamera.name = 'envCubeCamera';
+      scene.add(cubeCamera);
+      cubeCamera.update(renderer, scene);
+      return cubeRT.texture;
+    }
+
+    // ============ SCENE 1: GLASSY FLOATING OBJECTS ============
+    const container1 = document.getElementById('scene3d-hero');
+    const scene1 = new THREE.Scene();
+    const camera1 = new THREE.PerspectiveCamera(55, container1.clientWidth / container1.clientHeight, 0.1, 100);
+    camera1.position.set(0, 1.5, 9);
+    camera1.lookAt(0, 0, 0);
+
+    const renderer1 = new THREE.WebGLRenderer({ antialias: false, alpha: true, powerPreference: 'high-performance' });
+    renderer1.setSize(container1.clientWidth, container1.clientHeight);
+    renderer1.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer1.shadowMap.enabled = true;
+    renderer1.shadowMap.type = THREE.PCFShadowMap;
+    renderer1.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer1.toneMappingExposure = 1.2;
+    renderer1.setClearColor(0x000000, 0);
+    container1.appendChild(renderer1.domElement);
+
+    // HDR-like environment via gradient sphere
+    const envGeo = new THREE.SphereGeometry(40, 32, 32);
+    const envMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: {
+        uColor1: { value: new THREE.Color(0x1a1a3e) },
+        uColor2: { value: new THREE.Color(0x0a0a1f) },
+        uColor3: { value: new THREE.Color(0x2a1a4e) }
+      },
+      vertexShader: `
+    varying vec3 vWorldPos;
+    void main() {
+      vWorldPos = (modelMatrix * vec4(position,1.0)).xyz;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
+    }
+  `,
+      fragmentShader: `
+    uniform vec3 uColor1, uColor2, uColor3;
+    varying vec3 vWorldPos;
+    void main() {
+      float y = normalize(vWorldPos).y;
+      vec3 col = mix(uColor2, uColor1, smoothstep(-0.2, 0.5, y));
+      col = mix(col, uColor3, smoothstep(0.3, 1.0, y));
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+    });
+    const envSphere = new THREE.Mesh(envGeo, envMat);
+    envSphere.name = 'envSphere1';
+    scene1.add(envSphere);
+
+    // Lights for glass
+    const amb1 = new THREE.AmbientLight(0xffffff, 0.4);
+    scene1.add(amb1);
+
+    const dir1 = new THREE.DirectionalLight(0xffffff, 1.5);
+    dir1.position.set(5, 8, 5);
+    dir1.castShadow = true;
+    dir1.shadow.mapSize.set(1024, 1024);
+    dir1.shadow.camera.near = 0.5; dir1.shadow.camera.far = 30;
+    dir1.shadow.camera.left = -10; dir1.shadow.camera.right = 10;
+    dir1.shadow.camera.top = 10; dir1.shadow.camera.bottom = -10;
+    dir1.shadow.bias = -0.001; dir1.shadow.normalBias = 0.02;
+    scene1.add(dir1);
+
+    const pt1a = new THREE.PointLight(0x6c63ff, 3, 25);
+    pt1a.position.set(-4, 3, 3);
+    scene1.add(pt1a);
+    const pt1b = new THREE.PointLight(0x00d4aa, 2.5, 25);
+    pt1b.position.set(4, -1, 4);
+    scene1.add(pt1b);
+    const pt1c = new THREE.PointLight(0xff6b9d, 2, 20);
+    pt1c.position.set(0, 5, -3);
+    scene1.add(pt1c);
+    const pt1d = new THREE.PointLight(0xffd93d, 1.5, 20);
+    pt1d.position.set(-2, -2, 5);
+    scene1.add(pt1d);
+
+    // Ground
+    const groundGeo = new THREE.PlaneGeometry(40, 40);
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x0e0e18, roughness: 0.15, metalness: 0.8 });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.name = 'ground1';
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -3;
+    ground.receiveShadow = true;
+    scene1.add(ground);
+
+    const gridHelper = new THREE.GridHelper(25, 50, 0x1a1a3e, 0x1a1a3e);
+    gridHelper.position.y = -2.99;
+    gridHelper.name = 'gridHelper1';
+    gridHelper.material.opacity = 0.3;
+    gridHelper.material.transparent = true;
+    scene1.add(gridHelper);
+
+    // Glass material helper
+    function makeGlassMat(color, opacity = 0.25, roughness = 0.05, metalness = 0.1) {
+      return new THREE.MeshPhysicalMaterial({
+        color,
+        transparent: true,
+        opacity,
+        roughness,
+        metalness,
+        transmission: 0.9,
+        thickness: 1.5,
+        ior: 1.5,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.05,
+        reflectivity: 1.0,
+        envMapIntensity: 2.5,
+        side: THREE.DoubleSide
+      });
+    }
+
+    // Env map for reflections
+    const cubeRT1 = new THREE.WebGLCubeRenderTarget(64);
+    const cubeCamera1 = new THREE.CubeCamera(0.1, 100, cubeRT1);
+    scene1.add(cubeCamera1);
+
+    const floatingObjects = [];
+
+    // 1: Glass Torus Knot
+    const tkGeo = new THREE.TorusKnotGeometry(0.9, 0.3, 80, 16);
+    const tkMat = makeGlassMat(0x8b7fff, 0.3);
+    tkMat.envMap = cubeRT1.texture;
+    const torusKnot = new THREE.Mesh(tkGeo, tkMat);
+    torusKnot.name = 'glassTorusKnot';
+    torusKnot.position.set(-3.5, 0.5, 0);
+    torusKnot.castShadow = true;
+    scene1.add(torusKnot);
+    floatingObjects.push({ mesh: torusKnot, baseY: 0.5, speed: 0.7, rotSpeed: 0.004 });
+
+    // 2: Glass Icosahedron
+    const icoGeo = new THREE.IcosahedronGeometry(0.85, 0);
+    const icoMat = makeGlassMat(0x00ffcc, 0.2);
+    icoMat.envMap = cubeRT1.texture;
+    const ico = new THREE.Mesh(icoGeo, icoMat);
+    ico.name = 'glassIcosahedron';
+    ico.position.set(0.5, 1.2, -1);
+    ico.castShadow = true;
+    scene1.add(ico);
+    floatingObjects.push({ mesh: ico, baseY: 1.2, speed: 1.1, rotSpeed: 0.006 });
+
+    // 3: Glass Sphere with iridescent look
+    const sphereGeo = new THREE.SphereGeometry(1, 32, 32);
+    const sphereMat = makeGlassMat(0xff6bb5, 0.15, 0.0, 0.0);
+    sphereMat.envMap = cubeRT1.texture;
+    sphereMat.envMapIntensity = 3;
+    const glassSphere = new THREE.Mesh(sphereGeo, sphereMat);
+    glassSphere.name = 'glassSphere';
+    glassSphere.position.set(3.5, 0.2, 0.5);
+    glassSphere.castShadow = true;
+    scene1.add(glassSphere);
+    floatingObjects.push({ mesh: glassSphere, baseY: 0.2, speed: 0.5, rotSpeed: 0.002 });
+
+    // 4: Glass Octahedron
+    const octGeo = new THREE.OctahedronGeometry(0.65, 0);
+    const octMat = makeGlassMat(0xffd93d, 0.25);
+    octMat.envMap = cubeRT1.texture;
+    const octa = new THREE.Mesh(octGeo, octMat);
+    octa.name = 'glassOctahedron';
+    octa.position.set(1.8, -0.8, 2.5);
+    octa.castShadow = true;
+    scene1.add(octa);
+    floatingObjects.push({ mesh: octa, baseY: -0.8, speed: 1.3, rotSpeed: 0.009 });
+
+    // 5: Glass Diamond (double cone)
+    const coneGeo1 = new THREE.ConeGeometry(0.5, 0.9, 6);
+    const coneGeo2 = new THREE.ConeGeometry(0.5, 0.6, 6);
+    const diamondMat = makeGlassMat(0x63b3ff, 0.2);
+    diamondMat.envMap = cubeRT1.texture;
+    const coneTop = new THREE.Mesh(coneGeo1, diamondMat);
+    const coneBot = new THREE.Mesh(coneGeo2, diamondMat);
+    coneBot.rotation.x = Math.PI;
+    coneBot.position.y = -0.75;
+    const diamondGroup = new THREE.Group();
+    diamondGroup.name = 'glassDiamond';
+    diamondGroup.add(coneTop);
+    diamondGroup.add(coneBot);
+    diamondGroup.position.set(-1.8, -0.3, 2.8);
+    scene1.add(diamondGroup);
+    floatingObjects.push({ mesh: diamondGroup, baseY: -0.3, speed: 0.9, rotSpeed: 0.007 });
+
+    // 6: Glass Torus
+    const torusGeo = new THREE.TorusGeometry(0.7, 0.18, 16, 64);
+    const torusMat = makeGlassMat(0xaa66ff, 0.2);
+    torusMat.envMap = cubeRT1.texture;
+    const glassRing = new THREE.Mesh(torusGeo, torusMat);
+    glassRing.name = 'glassRing';
+    glassRing.position.set(4.5, 1, -2);
+    glassRing.castShadow = true;
+    scene1.add(glassRing);
+    floatingObjects.push({ mesh: glassRing, baseY: 1, speed: 0.6, rotSpeed: 0.005 });
+
+    // 7: Small glass capsule
+    const capsGeo = new THREE.CapsuleGeometry(0.2, 0.8, 16, 32);
+    const capsMat = makeGlassMat(0x00ff88, 0.2);
+    capsMat.envMap = cubeRT1.texture;
+    const capsule = new THREE.Mesh(capsGeo, capsMat);
+    capsule.name = 'glassCapsule';
+    capsule.position.set(-4.5, -0.5, -1.5);
+    capsule.castShadow = true;
+    scene1.add(capsule);
+    floatingObjects.push({ mesh: capsule, baseY: -0.5, speed: 1.0, rotSpeed: 0.006 });
+
+    // Sparkle particles
+    const sparkleCount = 150;
+    const sparkleGeo = new THREE.BufferGeometry();
+    const sparklePos = new Float32Array(sparkleCount * 3);
+    const sparkleSizes = new Float32Array(sparkleCount);
+    for (let i = 0; i < sparkleCount; i++) {
+      sparklePos[i * 3] = (Math.random() - 0.5) * 22;
+      sparklePos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+      sparklePos[i * 3 + 2] = (Math.random() - 0.5) * 14;
+      sparkleSizes[i] = Math.random() * 3 + 1;
+    }
+    sparkleGeo.setAttribute('position', new THREE.BufferAttribute(sparklePos, 3));
+    sparkleGeo.setAttribute('size', new THREE.BufferAttribute(sparkleSizes, 1));
+
+    const sparkleMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTime: { value: 0 },
+        uColor: { value: new THREE.Color(0x8888ff) },
+        uOpacity: { value: 0.6 }
+      },
+      vertexShader: `
+    attribute float size;
+    uniform float uTime;
+    varying float vAlpha;
+    void main() {
+      vec3 pos = position;
+      pos.y += sin(uTime * 0.5 + position.x * 0.3) * 0.2;
+      vAlpha = 0.3 + 0.7 * abs(sin(uTime * 2.0 + position.x * 5.0 + position.z * 3.0));
+      vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+      gl_PointSize = size * (80.0 / -mvPos.z);
+      gl_Position = projectionMatrix * mvPos;
+    }
+  `,
+      fragmentShader: `
+    uniform vec3 uColor;
+    uniform float uOpacity;
+    varying float vAlpha;
+    void main() {
+      float d = length(gl_PointCoord - vec2(0.5));
+      if(d > 0.5) discard;
+      float glow = 1.0 - smoothstep(0.0, 0.5, d);
+      glow = pow(glow, 3.0);
+      gl_FragColor = vec4(uColor, glow * vAlpha * uOpacity);
+    }
+  `
+    });
+    const sparkles = new THREE.Points(sparkleGeo, sparkleMat);
+    sparkles.name = 'sparkles1';
+    scene1.add(sparkles);
+
+    // Caustic light rays on ground
+    const causticsGeo = new THREE.PlaneGeometry(30, 30);
+    const causticsMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uTime: { value: 0 },
+        uIntensity: { value: 0.15 },
+        uColor: { value: new THREE.Color(0x6c63ff) }
+      },
+      vertexShader: `
+    varying vec2 vUv;
+    void main() {
+      vUv = uv;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
+    }
+  `,
+      fragmentShader: `
+    uniform float uTime, uIntensity;
+    uniform vec3 uColor;
+    varying vec2 vUv;
+    float caustic(vec2 p) {
+      float t = uTime * 0.4;
+      vec2 c1 = vec2(sin(t*0.3+p.x*3.0)*0.5, cos(t*0.4+p.y*2.5)*0.5);
+      vec2 c2 = vec2(cos(t*0.5+p.y*2.8)*0.5, sin(t*0.35+p.x*3.2)*0.5);
+      float d1 = length(p - c1);
+      float d2 = length(p - c2);
+      return sin(d1*10.0-t)*0.5+0.5 + sin(d2*8.0+t*0.7)*0.5+0.5;
+    }
+    void main() {
+      vec2 p = (vUv - 0.5) * 4.0;
+      float c = caustic(p) * 0.5;
+      float fade = 1.0 - smoothstep(0.3, 2.0, length(p));
+      gl_FragColor = vec4(uColor, c * uIntensity * fade);
+    }
+  `
+    });
+    const causticsPlane = new THREE.Mesh(causticsGeo, causticsMat);
+    causticsPlane.name = 'caustics1';
+    causticsPlane.rotation.x = -Math.PI / 2;
+    causticsPlane.position.y = -2.98;
+    scene1.add(causticsPlane);
+
+    let s1mx = 0, s1my = 0;
+    let s1mouseThrottle = false;
+    container1.addEventListener('mousemove', (e) => {
+      if (s1mouseThrottle) return;
+      s1mouseThrottle = true;
+      requestAnimationFrame(() => { s1mouseThrottle = false; });
+      const r = container1.getBoundingClientRect();
+      s1mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      s1my = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+
+    // ============ SCENE 2: GLASS SKILL CONSTELLATION ============
+    // (scene2 replaced by CSS marquee — no Three.js renderer needed)
+
+    // ============ HERO CHARACTER PARALLAX ============
+    const heroChar = document.querySelector('.hero-character-parallax');
+    if (heroChar) {
+      let mouseX = 0, mouseY = 0;
+      let currentX = 0, currentY = 0;
+      let isMobile = window.innerWidth <= 900;
+
+      window.addEventListener('resize', () => {
+        isMobile = window.innerWidth <= 900;
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        if (isMobile) return;
+        const rect = heroChar.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        mouseX = Math.max(-1, Math.min(1, (e.clientX - centerX) / (window.innerWidth / 2)));
+        mouseY = Math.max(-1, Math.min(1, (e.clientY - centerY) / (window.innerHeight / 2)));
+      });
+
+      function animateHeroChar() {
+        if (!isMobile) {
+          currentX += (mouseX - currentX) * 0.06;
+          currentY += (mouseY - currentY) * 0.06;
+          heroChar.style.transform = `rotateY(${currentX * 8}deg) rotateX(${-currentY * 5}deg) translate3d(${currentX * 10}px, ${currentY * 8}px, 0)`;
+        } else {
+          heroChar.style.transform = '';
+        }
+        requestAnimationFrame(animateHeroChar);
+      }
+      animateHeroChar();
+    }
+
+    // ============ 2D STARFIELD ============
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resizeCanvas();
+    window.addEventListener('resize', () => { resizeCanvas(); initStars(); });
+
+    // Star color palette — realistic warm/cool whites + subtle accent tints
+    const starColors = [
+      '255,255,255',     // pure white
+      '255,255,255',     // pure white (more common)
+      '220,230,255',     // cool blue-white
+      '255,240,220',     // warm yellow-white
+      '200,210,255',     // blue tint
+      '255,220,200',     // warm tint
+      '180,190,255',     // soft blue
+      '140,160,255',     // accent blue
+      '100,200,180',     // teal hint (matches accent2)
+    ];
+
+    class Star {
+      constructor() { this.reset(true); }
+      reset(initial) {
+        this.x = initial ? Math.random() * canvas.width : Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : Math.random() * canvas.height;
+        // Smaller stars
+        const r = Math.random();
+        if (r < 0.65) {
+          this.size = Math.random() * 0.5 + 0.2;  // tiny
+        } else if (r < 0.92) {
+          this.size = Math.random() * 0.6 + 0.4;   // medium
+        } else {
+          this.size = Math.random() * 0.8 + 0.7;   // bright
+        }
+        this.baseOpacity = this.size > 0.9 ? (Math.random() * 0.4 + 0.6) : (Math.random() * 0.5 + 0.2);
+        this.opacity = this.baseOpacity;
+        this.color = starColors[Math.floor(Math.random() * starColors.length)];
+        // Visible movement speed
+        this.speedX = (Math.random() - 0.5) * 0.7;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        // Twinkling parameters
+        this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+        this.twinklePhase = Math.random() * Math.PI * 2;
+        // Some stars get a glow halo
+        this.hasGlow = this.size > 0.8;
+      }
+      update(time) {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        // Wrap around edges
+        if (this.x < -5) this.x = canvas.width + 5;
+        if (this.x > canvas.width + 5) this.x = -5;
+        if (this.y < -5) this.y = canvas.height + 5;
+        if (this.y > canvas.height + 5) this.y = -5;
+        // Twinkling
+        this.opacity = this.baseOpacity * (0.5 + 0.5 * Math.sin(time * this.twinkleSpeed + this.twinklePhase));
+      }
+      draw() {
+        const darkMode = currentTheme === 'dark';
+        const op = darkMode ? this.opacity : this.opacity * 0.25;
+        if (op < 0.02) return;
+
+        // Glow halo for brighter stars
+        if (this.hasGlow && darkMode) {
+          const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 4);
+          gradient.addColorStop(0, `rgba(${this.color},${op * 0.3})`);
+          gradient.addColorStop(1, `rgba(${this.color},0)`);
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size * 4, 0, Math.PI * 2);
+          ctx.fillStyle = gradient;
+          ctx.fill();
+        }
+
+        // Star core
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color},${op})`;
+        ctx.fill();
+      }
+    }
+
+    function initStars() {
+      stars = [];
+      // Scale star count with screen area for consistent density
+      const area = canvas.width * canvas.height;
+      const count = Math.min(Math.floor(area / 3000), 600);
+      for (let i = 0; i < Math.max(count, 300); i++) stars.push(new Star());
+    }
+    initStars();
+
+    let starTime = 0;
+    function animateStars() {
+      starTime++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => { s.update(starTime); s.draw(); });
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    // ============ STAT COUNTER ============
+    const statNums = document.querySelectorAll('.stat-num');
+    const observerStats = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          let current = 0;
+          const increment = target / 60;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = Math.floor(current) + '+';
+          }, 20);
+          observerStats.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(el => observerStats.observe(el));
+
+    // ============ SCROLL REVEAL ============
+    const revealElements = document.querySelectorAll('.project-card');
+    const observerReveal = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observerReveal.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealElements.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observerReveal.observe(el);
+    });
+
+    // ============ PROJECT CANVASES ============
+    // (Project canvases replaced by premium CSS interactive mockup containers)
+
+    const scene3dHero = document.getElementById('scene3d-hero');
+    const scene3dOverlay = document.querySelector('.scene-3d-overlay');
+    if (scene3dHero && scene3dOverlay) {
+      scene3dHero.addEventListener('mousemove', (event) => {
+        const rect = scene3dHero.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 20;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 20;
+        scene3dOverlay.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+      });
+      scene3dHero.addEventListener('mouseleave', () => {
+        scene3dOverlay.style.transform = 'translate(-50%, -50%)';
+      });
+    }
+
+
+
+    // ============ NAV ACTIVE ============
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      const scrollY = window.pageYOffset + 100;
+      sections.forEach(section => {
+        const top = section.offsetTop, height = section.offsetHeight;
+        const id = section.getAttribute('id');
+        const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (link) link.style.color = (scrollY >= top && scrollY < top + height) ? 'var(--accent)' : '';
+      });
+    });
+
+    // ============ NAV HERO MODE ============
+    const heroEditorial = document.querySelector('.hero-editorial');
+    const navElement = document.querySelector('nav');
+    if (heroEditorial && navElement) {
+      navElement.classList.add('nav-on-hero');
+      const heroObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          navElement.classList.toggle('nav-on-hero', entry.isIntersecting);
+        });
+      }, { threshold: 0.15 });
+      heroObs.observe(heroEditorial);
+
+      // Parallax mouse effect on letters
+      const pLetters = document.querySelectorAll('.portfolio-letter');
+      heroEditorial.addEventListener('mousemove', (e) => {
+        const rect = heroEditorial.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        pLetters.forEach((letter, i) => {
+          const depth = 0.5 + (i % 4) * 0.3;
+          letter.style.translate = `${x * depth * 20}px ${y * depth * 15}px`;
+        });
+      });
+      heroEditorial.addEventListener('mouseleave', () => {
+        pLetters.forEach(letter => { letter.style.translate = '0 0'; });
+      });
+    }
+  </script>
+
+  <!-- GSAP Professional Animations -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Register ScrollTrigger plugin
+      gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+      // ===== 1. SMOOTH NAV LINKS SCROLL =====
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            gsap.to(window, { duration: 1.2, scrollTo: { y: target, offsetY: 80 }, ease: 'power3.inOut' });
+          }
+        });
+      });
+
+      // ===== 2. NAV LINK HOVER ANIMATIONS =====
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        const underline = document.createElement('span');
+        underline.style.cssText = 'position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:1px;transition:none;pointer-events:none;';
+        link.style.position = 'relative';
+        link.appendChild(underline);
+
+        link.addEventListener('mouseenter', () => {
+          gsap.to(underline, { duration: 0.4, width: '100%', ease: 'power2.out' });
+          gsap.to(link, { duration: 0.3, color: 'var(--text-strong)', ease: 'power2.out' });
+        });
+        link.addEventListener('mouseleave', () => {
+          gsap.to(underline, { duration: 0.4, width: '0%', ease: 'power2.in' });
+          gsap.to(link, { duration: 0.3, color: 'var(--muted)', ease: 'power2.out' });
+        });
+      });
+
+      // ===== 3. HERO SECTION - GSAP POWERED ENTRANCE =====
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+      // Hero letter sequence - enhance existing CSS animation with GSAP
+      const heroLetters = document.querySelectorAll('.hero-title-main span');
+      heroLetters.forEach((letter, i) => {
+        gsap.set(letter, { opacity: 0, y: 30, rotateZ: -5 });
+        heroTl.to(letter, {
+          duration: 0.6,
+          opacity: 1,
+          y: 0,
+          rotateZ: 0,
+          ease: 'back.out(1.7)',
+          delay: 0.5
+        }, i * 0.08);
+      });
+
+      // Hero body elements
+      heroTl.from('.hero-divider', { duration: 0.8, scaleX: 0, transformOrigin: 'left center', ease: 'power2.out' }, '-=0.2');
+      heroTl.from('.hero-role-title', { duration: 0.7, y: 30, opacity: 0 }, '-=0.4');
+      heroTl.from('.hero-desc-para', { duration: 0.7, y: 20, opacity: 0 }, '-=0.3');
+      heroTl.from('.hero-signature', { duration: 0.8, x: -30, opacity: 0, ease: 'back.out(1.7)' }, '-=0.3');
+      heroTl.from('.hero-location', { duration: 0.6, y: 15, opacity: 0 }, '-=0.3');
+
+      // Character entrance
+      const heroCharEl = document.querySelector('.hero-character');
+      const heroScrollWrapperEl = document.querySelector('.hero-character-scroll-wrapper');
+      if (heroCharEl && heroScrollWrapperEl) {
+        // Smooth entrance animation on the image
+        gsap.fromTo(heroCharEl,
+          { y: 100, opacity: 0, scale: 0.92 },
+          { duration: 1.8, y: 0, opacity: 1, scale: 1, ease: 'power3.out', delay: 0.4 }
+        );
+
+        // Scroll parallax on the outer wrapper — portrait drifts down and gently fades as you scroll
+        gsap.to(heroScrollWrapperEl, {
+          y: 200,
+          opacity: 0,
+          ease: 'power1.inOut',
+          scrollTrigger: {
+            trigger: '.hero-editorial',
+            start: 'top top',
+            end: '80% top',
+            scrub: 1.5
+          }
+        });
+      }
+
+      // Scroll hint
+      gsap.from('.hero-scroll-hint', { duration: 1, opacity: 0, y: -10, delay: 2.2, ease: 'power2.out' });
+
+      // ===== 4. ABOUT SECTION ANIMATION =====
+      gsap.from('#about .about-image-side', {
+        duration: 1.4,
+        x: -60,
+        opacity: 0,
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        },
+        ease: 'power3.out'
+      });
+      gsap.from('#about .about-text-side', {
+        duration: 1.2,
+        y: 50,
+        opacity: 0,
+        delay: 0.2,
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        },
+        ease: 'back.out(1.2)'
+      });
+      gsap.from('#about .about-tech-icon', {
+        duration: 0.5,
+        y: 15,
+        opacity: 0,
+        stagger: 0.08,
+        delay: 0.6,
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        },
+        ease: 'power2.out'
+      });
+
+      // ===== 5. STATS COUNTER WITH GSAP =====
+      document.querySelectorAll('.stat-num').forEach(stat => {
+        const target = parseInt(stat.dataset.target);
+        ScrollTrigger.create({
+          trigger: stat.closest('.stats-bar'),
+          start: 'top 85%',
+          onEnter: () => {
+            gsap.to(stat, {
+              duration: 2,
+              innerText: target,
+              snap: { innerText: 1 },
+              ease: 'power2.out',
+              onUpdate: function () {
+                stat.textContent = Math.floor(stat._gsap ? parseFloat(stat._gsap.progress) * target : 0) + '+';
+              },
+              onStart: function () {
+                // Custom counter using proxy object
+                const obj = { val: 0 };
+                gsap.to(obj, {
+                  val: target,
+                  duration: 2,
+                  ease: 'power2.out',
+                  onUpdate: () => {
+                    stat.textContent = Math.floor(obj.val) + '+';
+                  }
+                });
+              }
+            });
+          },
+          once: true
+        });
+      });
+
+      // Also animate the stat labels
+      gsap.from('.stat', {
+        duration: 0.8,
+        y: 30,
+        opacity: 0,
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: '.stats-bar',
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        ease: 'power3.out'
+      });
+
+      // ===== 6. SECTION HEADER REVEALS =====
+      document.querySelectorAll('.section-header').forEach(header => {
+        const label = header.querySelector('.section-label');
+        const title = header.querySelector('.section-title');
+        const line = header.querySelector('.section-line');
+
+        gsap.from(label, {
+          duration: 0.6,
+          y: 20,
+          opacity: 0,
+          scrollTrigger: { trigger: header, start: 'top 85%', toggleActions: 'play none none none' },
+          ease: 'power2.out'
+        });
+        gsap.from(title, {
+          duration: 0.7,
+          y: 25,
+          opacity: 0,
+          scrollTrigger: { trigger: header, start: 'top 83%', toggleActions: 'play none none none' },
+          ease: 'power3.out'
+        });
+        gsap.from(line, {
+          duration: 0.8,
+          scaleX: 0,
+          transformOrigin: 'left center',
+          scrollTrigger: { trigger: header, start: 'top 80%', toggleActions: 'play none none none' },
+          ease: 'power2.out'
+        });
+      });
+
+      // ===== 7. MARQUEE ENTRANCE =====
+      gsap.from('.skills-marquee-section', {
+        duration: 0.8,
+        y: 40,
+        opacity: 0,
+        scrollTrigger: {
+          trigger: '.skills-marquee-section',
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        },
+        ease: 'power3.out'
+      });
+      // ===== 7.5 SKILL CARDS REVEAL + TILT =====
+      const skillCards = document.querySelectorAll('.skill-card');
+      gsap.from(skillCards, {
+        duration: 0.8,
+        y: 40,
+        opacity: 0,
+        scale: 0.9,
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '#skills',
+          start: 'top 80%',
+          end: 'bottom top',
+          toggleActions: 'play reverse play reverse'
+        },
+        ease: 'back.out(1.2)'
+      });
+
+      skillCards.forEach(card => {
+        // 3D Tilt on hover
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(card, {
+            duration: 0.6,
+            rotateX: -y * 8,
+            rotateY: x * 8,
+            transformPerspective: 1000,
+            ease: 'power2.out'
+          });
+        });
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            duration: 0.6,
+            rotateX: 0,
+            rotateY: 0,
+            ease: 'power2.out'
+          });
+        });
+
+        // Trigger hover effect sequentially on scroll for skill tags
+        const tags = card.querySelectorAll('.skill-tag');
+        if (tags.length > 0) {
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top 75%',
+            onEnter: () => {
+              tags.forEach((tag, i) => {
+                setTimeout(() => {
+                  tag.classList.add('hover-active');
+                  setTimeout(() => {
+                    tag.classList.remove('hover-active');
+                  }, 600); // Keep hover effect active for 600ms
+                }, i * 120); // Stagger by 120ms
+              });
+            }
+          });
+        }
+      });
+
+      // ===== 8. PROJECT CARDS STAGGERED REVEAL + TILT =====
+      const projectCards = document.querySelectorAll('.project-card');
+      projectCards.forEach(card => {
+        gsap.fromTo(card,
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 85%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+
+        // 3D Tilt on hover
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(card, {
+            duration: 0.5,
+            rotateX: -y * 6,
+            rotateY: x * 6,
+            transformPerspective: 1000,
+            ease: 'power2.out'
+          });
+        });
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            duration: 0.5,
+            rotateX: 0,
+            rotateY: 0,
+            ease: 'power2.out'
+          });
+        });
+      });
+
+      // ===== 9. PROJECT DETAILS STAGGER =====
+      document.querySelectorAll('.project-details').forEach((details) => {
+        gsap.from(details.querySelectorAll('.project-title-large, .project-desc-large, .tech-tags span, .case-study-link'), {
+          duration: 0.6,
+          y: 20,
+          opacity: 0,
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: details,
+            start: 'top 85%',
+            end: 'bottom top',
+            toggleActions: 'play reverse play reverse'
+          },
+          ease: 'back.out(1.2)'
+        });
+      });
+
+      // ===== 10. TIMELINE ITEMS STAGGERED REVEAL =====
+      document.querySelectorAll('.timeline-item').forEach((item) => {
+        gsap.from(item, {
+          duration: 0.8,
+          x: -40,
+          y: 20,
+          opacity: 0,
+          rotationZ: -2,
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 88%',
+            end: 'bottom top',
+            toggleActions: 'play reverse play reverse'
+          },
+          ease: 'back.out(1.2)',
+          delay: 0.1
+        });
+      });
+
+      // ===== 11. CONTACT SECTION ANIMATION =====
+      const contactSection = document.querySelector('#contact');
+      if (contactSection) {
+        gsap.from(contactSection.querySelector('.contact-wrapper p'), {
+          duration: 0.8,
+          y: 30,
+          opacity: 0,
+          scrollTrigger: {
+            trigger: contactSection,
+            start: 'top 85%',
+            end: 'bottom top',
+            toggleActions: 'play reverse play reverse'
+          },
+          ease: 'power3.out'
+        });
+        // Removed scrollTrigger for contact-link as it was hiding the icons
+        gsap.set('.contact-link', { opacity: 1, y: 0 });
+      }
+
+      // ===== 12. FOOTER REVEAL =====
+      gsap.from('footer', {
+        duration: 0.8,
+        y: 20,
+        opacity: 0,
+        scrollTrigger: { trigger: 'footer', start: 'top 90%' },
+        ease: 'power3.out'
+      });
+
+      // ===== 13. MAGNETIC BUTTON EFFECT =====
+      document.querySelectorAll('.btn, .demo-pill-btn, .contact-link').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(btn, {
+            duration: 0.4,
+            x: x * 0.2,
+            y: y * 0.2,
+            ease: 'power2.out'
+          });
+        });
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, {
+            duration: 0.6,
+            x: 0,
+            y: 0,
+            ease: 'elastic.out(1, 0.4)'
+          });
+        });
+      });
+
+      // ===== 14. NAVBAR SCROLL ANIMATION =====
+      gsap.to('nav', {
+        duration: 0.3,
+        backdropFilter: 'blur(20px) brightness(1.2)',
+        boxShadow: '0 4px 30px rgba(0,0,0,0.3)',
+        scrollTrigger: {
+          trigger: 'body',
+          start: '100px scroll',
+          toggleActions: 'play none none none'
+        },
+        ease: 'power2.out'
+      });
+
+      // ===== 15. SKILL PILL ENHANCED HOVER =====
+      document.querySelectorAll('.skill-pill').forEach(pill => {
+        pill.addEventListener('mouseenter', () => {
+          gsap.to(pill, { duration: 0.3, scale: 1.08, backgroundColor: 'rgba(108,99,255,0.15)', borderColor: 'rgba(108,99,255,0.5)', ease: 'back.out(2)' });
+        });
+        pill.addEventListener('mouseleave', () => {
+          gsap.to(pill, { duration: 0.4, scale: 1, backgroundColor: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.09)', ease: 'power2.out' });
+        });
+      });
+
+      // ===== 16. CASE STUDY LINK ARROW ANIMATION =====
+      document.querySelectorAll('.case-study-link').forEach(link => {
+        const arrow = link.querySelector('.arrow');
+        link.addEventListener('mouseenter', () => {
+          gsap.to(arrow, { duration: 0.4, x: 6, ease: 'power2.out' });
+        });
+        link.addEventListener('mouseleave', () => {
+          gsap.to(arrow, { duration: 0.4, x: 0, ease: 'power2.out' });
+        });
+      });
+
+      // ===== 17. INITIAL PAGE LOAD OVERLAY =====
+      gsap.from('body', { duration: 0.01, opacity: 0, delay: 0.1, ease: 'none' });
+
+      // ===== 18. REFRESH SCROLLTRIGGER ON RESIZE =====
+      window.addEventListener('resize', () => {
+        ScrollTrigger.refresh();
+      });
+
+      // ===== 19. PARALLAX GRID BACKGROUND =====
+      gsap.to('.grid-bg', {
+        duration: 0.01,
+        backgroundPosition: '0px 0px',
+        scrollTrigger: {
+          trigger: 'body',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.5,
+          onUpdate: (self) => {
+            document.querySelector('.grid-bg').style.backgroundPosition = `0px ${self.progress * 60}px`;
+          }
+        }
+      });
+
+      console.log('GSAP animations initialized successfully ✨');
+    });
+
+    // ===== ABOUT SECTION TYPING ANIMATION =====
+    (function aboutTypingLoop() {
+      const el = document.getElementById('about-typed-text');
+      if (!el) return;
+
+      const plainPart = "Hello, I'm ";
+      const gradientPart = "Srushti!";
+      const fullLength = plainPart.length + gradientPart.length;
+
+      const typeSpeed = 80;
+      const deleteSpeed = 40;
+      const pauseAfterType = 2000;
+      const pauseAfterDelete = 500;
+
+      function buildHTML(charCount) {
+        if (charCount <= plainPart.length) {
+          return plainPart.substring(0, charCount);
+        } else {
+          const gradientChars = charCount - plainPart.length;
+          return plainPart + '<span class="name-gradient">' + gradientPart.substring(0, gradientChars) + '</span>';
+        }
+      }
+
+      let currentLen = 0;
+      let isDeleting = false;
+
+      function tick() {
+        if (!isDeleting) {
+          currentLen++;
+          el.innerHTML = buildHTML(currentLen);
+          if (currentLen >= fullLength) {
+            isDeleting = true;
+            setTimeout(tick, pauseAfterType);
+          } else {
+            setTimeout(tick, typeSpeed);
+          }
+        } else {
+          currentLen--;
+          el.innerHTML = buildHTML(currentLen);
+          if (currentLen <= 0) {
+            isDeleting = false;
+            setTimeout(tick, pauseAfterDelete);
+          } else {
+            setTimeout(tick, deleteSpeed);
+          }
+        }
+      }
+
+      tick();
+    })();
+  </script>
+</body>
+
+</html>

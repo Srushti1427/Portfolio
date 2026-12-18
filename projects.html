@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured Projects | Srushti Shivanwar</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0a0f;
+      --bg-rgb: 10, 10, 15;
+      --card: #111118;
+      --card-hover: #16161f;
+      --border: #1e1e2a;
+      --accent: #6c63ff;
+      --accent-rgb: 108, 99, 255;
+      --accent2: #00d4aa;
+      --accent2-rgb: 0, 212, 170;
+      --text: #e0e0e8;
+      --text-strong: #ffffff;
+      --muted: #6b6b80;
+      --glow: rgba(108, 99, 255, 0.15);
+      --particle-opacity: 1;
+      --grid-opacity: 0.03;
+      --nav-bg: rgba(10, 10, 15, 0.8);
+      --tag-bg: rgba(10, 10, 15, 0.85);
+      --shadow-color: rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f5fa;
+      --bg-rgb: 245, 245, 250;
+      --card: #ffffff;
+      --card-hover: #f0f0f8;
+      --border: #e0e0e8;
+      --accent: #5b52e0;
+      --accent-rgb: 91, 82, 224;
+      --accent2: #00b894;
+      --accent2-rgb: 0, 184, 148;
+      --text: #2d2d3a;
+      --text-strong: #111118;
+      --muted: #8888a0;
+      --glow: rgba(91, 82, 224, 0.1);
+      --particle-opacity: 0.5;
+      --grid-opacity: 0.05;
+      --nav-bg: rgba(245, 245, 250, 0.85);
+      --tag-bg: rgba(255, 255, 255, 0.9);
+      --shadow-color: rgba(0, 0, 0, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #050508;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: transparent;
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: default;
+      transition: color 0.4s ease;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .section-title,
+    .project-card-title {
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .grid-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(rgba(var(--accent-rgb), var(--grid-opacity)) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(var(--accent-rgb), var(--grid-opacity)) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+      pointer-events: none;
+      transition: background 0.5s ease;
+    }
+
+    #particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 40px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent2);
+    }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-strong);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--accent2);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .nav-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* PAGE HEADER */
+    .projects-header-section {
+      position: relative;
+      z-index: 1;
+      padding: 140px 40px 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      color: var(--text-strong);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 0 auto 24px;
+    }
+
+    .section-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* PROJECTS GRID SECTION - Single Card Full-Width Stack */
+    .projects-main-section {
+      position: relative;
+      z-index: 1;
+      padding: 40px 40px 100px;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .project-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow: 0 4px 25px var(--shadow-color);
+      overflow: hidden;
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 45px rgba(var(--accent-rgb), 0.18);
+      background: var(--card-hover);
+    }
+
+    .project-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover::after {
+      opacity: 1;
+    }
+
+    .project-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .project-card-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-strong);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    /* Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .status-badge.status-live {
+      background: rgba(0, 212, 170, 0.12);
+      color: #00d4aa;
+      border: 1px solid rgba(0, 212, 170, 0.3);
+    }
+
+    .status-badge.status-live::before {
+      background: #00d4aa;
+      box-shadow: 0 0 8px #00d4aa;
+      animation: pulse 2s infinite;
+    }
+
+    .status-badge.status-dev {
+      background: rgba(245, 158, 11, 0.12);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-badge.status-dev::before {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+      animation: pulse 2s infinite;
+    }
+
+    .status-badge.status-completed {
+      background: rgba(108, 99, 255, 0.12);
+      color: #a39eff;
+      border: 1px solid rgba(108, 99, 255, 0.3);
+    }
+
+    .status-badge.status-completed::before {
+      background: #a39eff;
+      box-shadow: 0 0 8px #a39eff;
+    }
+
+    /* Tech Stack Pills */
+    .project-tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .project-tech-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 100px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--muted);
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .project-card:hover .project-tech-pill,
+    .project-tech-pill:hover {
+      border-color: rgba(var(--accent-rgb), 0.35);
+      background: rgba(var(--accent-rgb), 0.1);
+      color: var(--text-strong);
+    }
+
+    /* Detailed Bullets */
+    .project-bullets {
+      list-style: none;
+      margin: 0 0 28px 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+    }
+
+    .project-bullets li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .project-bullets li strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .project-bullets li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent2);
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    /* Action Footer Buttons */
+    .project-card-footer {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      flex: 1;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .project-btn-primary {
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.25);
+    }
+
+    .project-btn-primary:hover {
+      box-shadow: 0 6px 25px rgba(var(--accent-rgb), 0.45);
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+
+    .project-btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .project-btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      background: rgba(var(--accent-rgb), 0.08);
+    }
+
+    .back-btn-container {
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 35px 40px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      transition: border-color 0.4s;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        padding: 14px 20px;
+      }
+      .nav-links {
+        gap: 16px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .projects-main-section {
+        padding: 20px 20px 80px;
+      }
+      .projects-header-section {
+        padding: 110px 20px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <canvas id="particles"></canvas>
+
+  <nav>
+    <a href="index.html" class="nav-logo">&lt;<span>Dev</span>/&gt;</a>
+    <div class="nav-center">
+      <div class="nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="projects.html" class="active">Projects</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-status">Available for hire</div>
+    </div>
+  </nav>
+
+  <header class="projects-header-section">
+    <div class="section-label">// portfolio &amp; showcase</div>
+    <h1 class="section-title">Featured Projects</h1>
+    <p class="section-subtitle">
+      A comprehensive breakdown of engineering projects, architectural decisions, live deployments, and full-stack software implementations.
+    </p>
+    <div class="section-line"></div>
+  </header>
+
+  <main class="projects-main-section">
+    <div class="projects-grid">
+
+      <!-- Project 1: AI Mock Interview Platform -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">AI Mock Interview Platform</h3>
+          <span class="status-badge status-live">Live</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">Next.js</span>
+          <span class="project-tech-pill">React</span>
+          <span class="project-tech-pill">MongoDB</span>
+          <span class="project-tech-pill">Clerk</span>
+          <span class="project-tech-pill">Groq (Llama 3)</span>
+          <span class="project-tech-pill">Whisper API</span>
+          <span class="project-tech-pill">TensorFlow.js</span>
+        </div>
+        <ul class="project-bullets">
+          <li><strong>End-to-End Interview Simulator:</strong> Developed a full-stack AI platform designed for mock technical &amp; behavioral interviews, aptitude assessment, real-time feedback, and personalized career roadmaps.</li>
+          <li><strong>Sub-Second AI Feedback Engine:</strong> Integrated Groq (Llama 3) for high-speed response evaluation, dynamic question scoring, and automated candidate speech feedback generation.</li>
+          <li><strong>Real-Time Speech &amp; Proctoring:</strong> Leveraged OpenAI Whisper API for voice transcription alongside TensorFlow.js for webcam head-pose tracking and eye-movement anti-cheat proctoring.</li>
+          <li><strong>Authentication &amp; Analytics:</strong> Built Clerk-authenticated user dashboard with dynamic performance charts, dynamic assessment history, and printable feedback summaries.</li>
+        </ul>
+        <div class="project-card-footer">
+          <a href="https://ai-mock-interview-platform-l6nfm528e.vercel.app" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+            Live Demo
+          </a>
+          <a href="https://github.com/Srushti1427/AI-Mock-Interview-Platform.git" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Project 2: AI-Based Smart Timetable & Faculty Workload Optimization System -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">AI-Based Smart Timetable &amp; Faculty Workload Optimization System</h3>
+          <span class="status-badge status-dev">In Development</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">Next.js</span>
+          <span class="project-tech-pill">FastAPI</span>
+          <span class="project-tech-pill">PostgreSQL</span>
+          <span class="project-tech-pill">Google OR-Tools CP-SAT</span>
+        </div>
+        <ul class="project-bullets">
+          <li><strong>Constraint-Based Academic Scheduling:</strong> Developing an enterprise scheduling solution engineered to generate collision-free institutional timetables and balance faculty workloads.</li>
+          <li><strong>Google OR-Tools Optimization Engine:</strong> Utilizes CP-SAT constraint solvers via FastAPI microservices to handle complex variables like teacher availability, room capacity, lab requirements, and section limits.</li>
+          <li><strong>Dynamic Re-Optimization &amp; Conflict Matrix:</strong> Features real-time schedule recalculation for sudden faculty absences or room shifts, complete with conflict detection heatmaps.</li>
+          <li><strong>Workload Analytics &amp; Versioning:</strong> Provides interactive charts tracking credit distributions, room utilization metrics, exportable timetables (PDF/Excel), and schedule version management.</li>
+        </ul>
+        <div class="project-card-footer">
+          <!-- TODO: Add Live Demo URL when ready -->
+          <!-- TODO: Add GitHub URL when ready -->
+        </div>
+      </div>
+
+      <!-- Project 3: Journal Craft – Digital Scrapbooking Platform -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">Journal Craft – Digital Scrapbooking Platform</h3>
+          <span class="status-badge status-dev">In Development</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">React</span>
+          <span class="project-tech-pill">TypeScript</span>
+          <span class="project-tech-pill">Node.js</span>
+          <span class="project-tech-pill">Express.js</span>
+          <span class="project-tech-pill">MongoDB</span>
+          <span class="project-tech-pill">JWT</span>
+          <span class="project-tech-pill">Tailwind CSS</span>
+          <span class="project-tech-pill">Framer Motion</span>
+          <span class="project-tech-pill">Three.js</span>
+          <span class="project-tech-pill">Zustand</span>
+        </div>
+        <ul class="project-bullets">
+          <li><strong>Interactive Scrapbooking Canvas:</strong> Developing a full-stack digital journaling platform equipped with a customizable layout engine and rich canvas editing.</li>
+          <li><strong>Layered Design Editor:</strong> Built a multi-layer editor supporting 20+ customizable template themes, drag-and-drop element repositioning (stickers, text blocks, images, custom fonts), and photo styling filters.</li>
+          <li><strong>Realistic 3D Page-Turn Experience:</strong> Integrated Three.js webgl shaders and Framer Motion spring physics to render lifelike 3D tactile page flips and book flipping interactions.</li>
+          <li><strong>State Persistence &amp; Storage:</strong> Leveraged Zustand for lightweight frontend canvas state management alongside JWT authentication and MongoDB cloud image vault storage.</li>
+        </ul>
+        <div class="project-card-footer">
+          <!-- TODO: Add Live Demo URL when ready -->
+          <!-- TODO: Add GitHub URL when ready -->
+        </div>
+      </div>
+
+      <!-- Project 4: Finance Dashboard Backend -->
+      <div class="project-card">
+        <div class="project-card-header">
+          <h3 class="project-card-title">Finance Dashboard Backend</h3>
+          <span class="status-badge status-completed">Completed</span>
+        </div>
+        <div class="project-tech-pills">
+          <span class="project-tech-pill">Node.js</span>
+          <span class="project-tech-pill">Express.js</span>
+          <span class="project-tech-pill">PostgreSQL</span>
+          <span class="project-tech-pill">Prisma</span>
+          <span class="project-tech-pill">JWT</span>
+          <span class="project-tech-pill">REST API</span>
+        </div>
+        <ul class="project-bullets">
+          <li><strong>Robust Microservice Architecture:</strong> Engineered a secure, high-throughput REST API backend servicing enterprise financial management, analytical calculations, and user management.</li>
+          <li><strong>JWT Authentication &amp; RBAC:</strong> Implemented strict Role-Based Access Control enforcing granular permission scopes tailored for Viewer, Analyst, and Administrator accounts.</li>
+          <li><strong>Prisma ORM &amp; PostgreSQL Operations:</strong> Built multi-table relational schemas featuring soft-delete safety, request schema validation, cursor pagination, filtering, and audit logging across 5+ core REST resources.</li>
+          <li><strong>Analytical Dashboard Endpoints:</strong> Built optimized aggregation queries delivering real-time financial metrics, cashflow breakdown, transaction categorization, and report compilation.</li>
+        </ul>
+        <div class="project-card-footer">
+          <a href="https://github.com/Srushti1427/finance-dashboard-backend.git" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+            </svg>
+            GitHub Repository
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="back-btn-container">
+      <a href="index.html" class="project-btn project-btn-outline" style="max-width: 240px; display: inline-flex;">
+        &larr; Back to Portfolio
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Srushti Shivanwar. All rights reserved.</p>
+  </footer>
+
+  <!-- PARTICLES CANVAS SCRIPT -->
+  <script>
+    (function () {
+      const canvas = document.getElementById('particles');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      class Particle {
+        constructor() {
+          this.reset();
+        }
+
+        reset() {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.vx = (Math.random() - 0.5) * 0.4;
+          this.vy = (Math.random() - 0.5) * 0.4;
+          this.size = Math.random() * 1.8 + 0.5;
+          this.alpha = Math.random() * 0.5 + 0.2;
+        }
+
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          if (this.x < 0 || this.x > width) this.vx *= -1;
+          if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(108, 99, 255, ${this.alpha})`;
+          ctx.fill();
+        }
+      }
+
+      for (let i = 0; i < 45; i++) {
+        particles.push(new Particle());
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+  </script>
+
+  <!-- GSAP ANIMATIONS & HOVER EFFECTS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Entrance animation for project cards with ScrollTrigger
+      const projectCards = document.querySelectorAll('.project-card');
+      projectCards.forEach(card => {
+        gsap.fromTo(card,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              toggleActions: 'play none none none'
+            }
+          }
+        );
+      });
+
+      // 2. 3D Tilt effect on hover
+      projectCards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          gsap.to(card, {
+            duration: 0.5,
+            rotateX: -y * 6,
+            rotateY: x * 6,
+            transformPerspective: 1000,
+            ease: 'power2.out'
+          });
+        });
+
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            duration: 0.5,
+            rotateX: 0,
+            rotateY: 0,
+            ease: 'power2.out'
+          });
+        });
+      });
+
+      // 3. Magnetic button effect
+      document.querySelectorAll('.project-btn').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(btn, {
+            duration: 0.4,
+            x: x * 0.15,
+            y: y * 0.15,
+            ease: 'power2.out'
+          });
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          gsap.to(btn, {
+            duration: 0.6,
+            x: 0,
+            y: 0,
+            ease: 'elastic.out(1, 0.4)'
+          });
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>

@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Featured Projects | Srushti Shivanwar</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
@@ -144,6 +145,15 @@
       font-size: 18px;
       color: var(--accent);
       text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-logo img {
+      height: 38px;
+      width: auto;
+      display: block;
+      object-fit: contain;
     }
 
     .nav-logo span {
@@ -514,6 +524,10 @@
       nav {
         padding: 14px 20px;
       }
+
+      .nav-logo img {
+        height: 32px;
+      }
       .nav-links {
         gap: 16px;
       }
@@ -528,6 +542,204 @@
         padding: 110px 20px 20px;
       }
     }
+
+    /* ===== RESPONSIVE HAMBURGER & BREAKPOINTS (≤1023px, ≤767px, ≤480px) ===== */
+    .nav-toggle {
+      display: none;
+    }
+
+    @media (max-width: 1023px) {
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      img,
+      video {
+        max-width: 100%;
+        height: auto;
+      }
+
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-logo img {
+        height: 32px;
+      }
+
+      .nav-right {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        margin-left: auto;
+        transition: border-color 0.25s ease, background 0.25s ease;
+      }
+
+      .nav-toggle:hover,
+      .nav-toggle:focus-visible {
+        border-color: var(--accent);
+        background: rgba(var(--accent-rgb), 0.12);
+        outline: none;
+      }
+
+      .nav-toggle-bar {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--text-strong);
+        border-radius: 2px;
+        transition: transform 0.25s ease, opacity 0.25s ease;
+      }
+
+      .nav-toggle.is-open .nav-toggle-bar:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      .nav-toggle.is-open .nav-toggle-bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .nav-toggle.is-open .nav-toggle-bar:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .nav-center {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: rgba(10, 10, 15, 0.96);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        pointer-events: none;
+        transition: max-height 0.35s ease, opacity 0.25s ease;
+      }
+
+      .nav-center.open {
+        max-height: 420px;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 4px;
+        padding: 12px 20px 20px;
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 15px;
+        color: var(--text);
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: rgba(var(--accent-rgb), 0.12);
+        color: var(--accent2);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .projects-header-section {
+        padding: 96px 18px 20px;
+      }
+
+      .section-title {
+        font-size: clamp(1.85rem, 7vw, 2.5rem);
+        overflow-wrap: anywhere;
+      }
+
+      .section-subtitle {
+        font-size: 16px;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+      }
+
+      .projects-main-section {
+        padding: 20px 18px 60px;
+      }
+
+      .projects-grid {
+        gap: 24px;
+      }
+
+      .project-card {
+        padding: 22px 18px;
+        min-width: 0;
+      }
+
+      .project-card-title {
+        font-size: clamp(1.15rem, 4.5vw, 1.375rem);
+        overflow-wrap: anywhere;
+      }
+
+      .project-bullets li {
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+
+      .project-btn {
+        min-height: 44px;
+        min-width: 44px;
+      }
+
+      footer {
+        padding: 24px 16px;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .project-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .project-card-footer {
+        flex-wrap: wrap;
+      }
+
+      .project-btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (hover: none) {
+      .project-card:hover,
+      .project-btn-primary:hover,
+      .project-btn-outline:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 
@@ -537,8 +749,13 @@
   <canvas id="particles"></canvas>
 
   <nav>
-    <a href="index.html" class="nav-logo">&lt;<span>Dev</span>/&gt;</a>
-    <div class="nav-center">
+    <a href="index.html" class="nav-logo"><img src="assets/logo.png" alt="Portfolio Logo"></a>
+    <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+      <span class="nav-toggle-bar"></span>
+    </button>
+    <div class="nav-center" id="nav-menu">
       <div class="nav-links">
         <a href="index.html#home">Home</a>
         <a href="index.html#about">About</a>
@@ -835,6 +1052,43 @@
         });
       });
     });
+  </script>
+  <script>
+    // ===== MOBILE HAMBURGER MENU =====
+    (function () {
+      const toggleBtn = document.querySelector('.nav-toggle');
+      const navMenu = document.getElementById('nav-menu');
+      if (!toggleBtn || !navMenu) return;
+
+      function setMenuOpen(isOpen) {
+        navMenu.classList.toggle('open', isOpen);
+        toggleBtn.classList.toggle('is-open', isOpen);
+        toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const isOpen = !navMenu.classList.contains('open');
+        setMenuOpen(isOpen);
+      });
+
+      navMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navMenu.classList.contains('open') && !e.target.closest('nav')) {
+          setMenuOpen(false);
+        }
+      });
+    })();
   </script>
 
 </body>
